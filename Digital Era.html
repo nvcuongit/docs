@@ -1,0 +1,2918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Era</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f5f0;
+    --surface: #ffffff;
+    --primary: #1a1a2e;
+    --accent: #e8a020;
+    --accent2: #2d6a9f;
+    --text: #1a1a2e;
+    --text-muted: #6b6b80;
+    --border: #e2dfd8;
+    --teal: #0f6e56;
+    --teal-light: #e1f5ee;
+    --purple: #534ab7;
+    --purple-light: #eeedfe;
+    --amber: #854f0b;
+    --amber-light: #faeeda;
+    --red: #a32d2d;
+    --red-light: #fcebeb;
+    --green: #3b6d11;
+    --green-light: #eaf3de;
+    --blue: #185fa5;
+    --blue-light: #e6f1fb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .page { display: none !important; flex-direction: column; flex: 1; }
+  .page.active { display: flex !important; }
+  #page-doc { overflow-x: hidden; }
+
+  /* HEADER */
+  .hero {
+    background: var(--primary);
+    color: #fff;
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(232,160,32,0.12);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(45,106,159,0.15);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.65);
+    max-width: 520px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-meta-item { font-size: 13px; color: rgba(255,255,255,0.5); }
+  .hero-meta-item strong { color: #fff; display: block; font-size: 15px; }
+
+  /* NAV */
+  .toc {
+    background: rgba(26,26,46,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 24px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    top: 48px;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    overflow-x: auto;
+    scrollbar-width: none;
+    transform: translateY(-100%);
+    transition: transform .25s ease;
+  }
+  .toc.toc-visible {
+    transform: translateY(0);
+  }
+  .toc::-webkit-scrollbar { display: none; }
+  .toc-logo { display: none; }
+  .toc-links {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    justify-content: center;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .toc-links::-webkit-scrollbar { display: none; }
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 13px;
+    font-size: 12px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    border-radius: 20px;
+    white-space: nowrap;
+    transition: all .2s ease;
+    border: 1px solid transparent;
+    flex-shrink: 0;
+  }
+  .toc a .nav-num { display: none; }
+  .toc a:hover {
+    color: rgba(255,255,255,0.9);
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.14);
+  }
+  .toc a.active {
+    color: var(--primary);
+    background: var(--accent);
+    border-color: var(--accent);
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(232,160,32,0.4);
+  }
+  .toc a.active .nav-num {
+    background: rgba(26,26,46,0.2);
+    color: var(--primary);
+  }
+  .toc a .nav-icon { display: inline-block; font-size: 15px; line-height: 1; }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 40px; flex: 1; }
+  .org-main { padding:28px 40px; max-width:1200px; margin:0 auto; width:100%; flex:1; }
+
+  section { padding: 48px 0 20px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--primary);
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* CARD */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+  .card-body { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+  /* Q&A */
+  .qa-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .qa-q {
+    padding: 16px 24px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    user-select: none;
+  }
+  .qa-q:hover { background: var(--bg); }
+  .qa-q .qnum {
+    min-width: 28px; height: 28px;
+    background: var(--primary);
+    color: #fff;
+    border-radius: 6px;
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .qa-q .chevron { transition: transform .2s; font-size: 12px; color: var(--text-muted); flex-shrink: 0; }
+  .qa-item.open .chevron { transform: rotate(180deg); }
+  .qa-a {
+    display: none;
+    padding: 0 24px 20px;
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .qa-item.open .qa-a { display: block; }
+
+  /* TABLE */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 16px 0;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 13px;
+  }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: var(--bg); }
+  .good { color: var(--teal); font-weight: 500; }
+  .bad { color: var(--red); }
+
+  /* ROADMAP */
+  .phase {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 24px;
+    align-items: flex-start;
+  }
+  .phase-num {
+    min-width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .phase-num.gray { background: #e2dfd8; color: var(--text-muted); }
+  .phase-num.teal { background: var(--teal-light); color: var(--teal); }
+  .phase-num.purple { background: var(--purple-light); color: var(--purple); }
+  .phase-num.amber { background: var(--amber-light); color: var(--amber); }
+  .phase-num.green { background: var(--green-light); color: var(--green); }
+  .phase-content { flex: 1; }
+  .phase-title { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 4px; }
+  .phase-time { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .phase-body { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+  .phase-connector {
+    width: 2px; height: 20px;
+    background: var(--border);
+    margin: 0 0 4px 21px;
+  }
+
+  /* SCRIPT BOX */
+  .script-box {
+    background: var(--bg);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 14px;
+    color: var(--primary);
+    line-height: 1.8;
+    font-style: italic;
+    margin: 12px 0;
+  }
+
+  /* TAGS */
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .tag-teal { background: var(--teal-light); color: var(--teal); }
+  .tag-amber { background: var(--amber-light); color: var(--amber); }
+  .tag-purple { background: var(--purple-light); color: var(--purple); }
+  .tag-red { background: var(--red-light); color: var(--red); }
+  .tag-green { background: var(--green-light); color: var(--green); }
+
+  /* COMPARISON GRID */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .compare-col {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .compare-col.highlight { border-color: var(--teal); border-width: 2px; }
+  .compare-col-title {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .compare-item {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .compare-item::before { content: '•'; flex-shrink: 0; }
+
+  /* OBJECTION */
+  .objection {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 12px;
+  }
+  .obj-q { font-size: 14px; font-weight: 600; color: var(--primary); margin-bottom: 8px; }
+  .obj-a { font-size: 14px; color: var(--text-muted); line-height: 1.75; }
+
+  /* FOOTER */
+  footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 40px;
+    font-size: 13px;
+    margin-top: auto;
+  }
+  footer strong { color: #fff; }
+
+  /* Q&A ENHANCED COMPONENTS */
+  .qa-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent2);
+    background: #e8f0f8;
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+    letter-spacing: .04em;
+  }
+  .qa-a p { font-size: 14px; color: var(--text-muted); line-height: 1.8; margin-bottom: 10px; }
+  .qa-example {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-top: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+  .qa-example-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+  .qa-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0; }
+  .qa-col-title { font-size: 13px; font-weight: 600; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid var(--border); }
+  .bad-col { background: #fff8f8; border: 1px solid #f0c0c0; border-radius: 10px; padding: 14px; }
+  .bad-col .qa-col-title { color: var(--red); }
+  .good-col { background: #f4fbf7; border: 1px solid #a0ddc0; border-radius: 10px; padding: 14px; }
+  .good-col .qa-col-title { color: var(--teal); }
+  .qa-point { font-size: 12px; color: var(--text-muted); padding: 4px 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+  .qa-point:last-child { border-bottom: none; }
+  .qa-benefits { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+  .qa-benefit { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-muted); line-height: 1.65; }
+  .benefit-icon { min-width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+  .qa-feature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+  .qa-feature { display: flex; align-items: flex-start; gap: 10px; background: var(--bg); border-radius: 8px; padding: 12px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+  .qa-feature strong { display: block; color: var(--primary); margin-bottom: 2px; font-size: 13px; }
+  .qa-apps { display: flex; flex-direction: column; gap: 10px; margin: 12px 0; }
+  .qa-app { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-muted); line-height: 1.65; padding: 10px; background: var(--bg); border-radius: 8px; }
+  .qa-app strong { color: var(--primary); }
+  .qa-timeline { display: flex; flex-direction: column; gap: 0; margin: 12px 0; }
+  .qa-tl-item { display: flex; align-items: flex-start; gap: 12px; font-size: 13px; color: var(--text-muted); padding: 10px 0; border-bottom: 1px solid var(--border); line-height: 1.6; }
+  .qa-tl-item:last-child { border-bottom: none; }
+  .tl-dot { min-width: 12px; height: 12px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+
+  @media (max-width: 600px) {
+    .qa-grid2 { grid-template-columns: 1fr; }
+    .qa-feature-grid { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .toc { display: none; }
+    .qa-a { display: block !important; }
+    section { page-break-inside: avoid; }
+  }
+
+  /* ── COIN CARD MOBILE ── */
+  .coin-table-desktop { display: table; width: 100%; }
+  .coin-cards-mobile { display: none; gap: 12px; flex-direction: column; }
+  .coin-card { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); }
+  .coin-card-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; }
+  .coin-card-year { font-size: 12px; font-weight: 600; color: var(--text-muted); background: rgba(255,255,255,0.6); padding: 3px 10px; border-radius: 20px; }
+  .coin-card-body { padding: 12px 16px; }
+  .coin-row { display: flex; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; line-height: 1.5; }
+  .coin-row:last-child { border-bottom: none; }
+  .coin-label { min-width: 80px; font-weight: 600; color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding-top: 1px; flex-shrink: 0; }
+
+  /* ── MOBILE BASE FIX ── */
+  * { box-sizing: border-box; }
+  img, table, svg { max-width: 100%; }
+  .container { overflow-x: hidden; }
+
+  /* ── TABLET (≤768px) ── */
+  @media (max-width: 768px) {
+    .hero { padding: 48px 24px 40px; }
+    .hero h1 { font-size: 34px; }
+    .hero p { font-size: 14px; }
+    .hero-meta { gap: 16px; flex-wrap: wrap; }
+    .container { padding: 0 24px; }
+    .toc { padding: 0 16px; height: 44px; top: 48px; }
+    .toc a { padding: 5px 10px; font-size: 11px; }
+    .section-title { font-size: 24px; }
+    .card { padding: 20px; overflow: hidden; }
+    .coin-table-desktop { display: none !important; }
+    .coin-cards-mobile { display: flex; }
+    .compare-grid { grid-template-columns: 1fr; }
+    table { font-size: 12px; display: block; overflow-x: auto; width: 100%; }
+    th, td { padding: 7px 9px; white-space: normal; word-break: break-word; }
+    .toc { padding: 0 16px; height: 44px; top: 48px; }
+    .toc a { padding: 5px 10px; font-size: 11px; }
+    .phase { gap: 14px; }
+    .phase-num { min-width: 38px; height: 38px; font-size: 14px; }
+    .objection { padding: 14px 16px; }
+    footer { padding: 24px; font-size: 12px; }
+    .qa-grid2 { grid-template-columns: 1fr !important; }
+    .qa-feature-grid { grid-template-columns: 1fr !important; }
+  }
+
+  /* ── MOBILE (≤480px) ── */
+  @media (max-width: 480px) {
+    .hero { padding: 32px 16px 28px; }
+    .hero h1 { font-size: 24px; }
+    .hero-badge { font-size: 10px; }
+    .hero p { font-size: 13px; }
+    .hero-meta { gap: 10px; }
+    .hero-meta-item strong { font-size: 13px; }
+    .hero-meta-item { font-size: 11px; }
+    .container { padding: 0 16px; }
+    .toc {
+      padding: 8px 12px;
+      height: auto;
+      top: 48px;
+      justify-content: flex-start;
+    }
+    .toc a {
+      padding: 7px 10px;
+      font-size: 11px;
+      gap: 5px;
+      flex-direction: column;
+      align-items: center;
+      border-radius: 10px;
+      min-width: 52px;
+    }
+    .toc a .nav-icon { display: block; font-size: 18px; }
+    .toc a .nav-text { font-size: 10px; line-height: 1.2; text-align: center; }
+    section { padding: 32px 0 12px; }
+    .section-title { font-size: 20px; }
+    .section-label { font-size: 10px; }
+    /* Card */
+    .card { padding: 12px; border-radius: 10px; overflow: hidden; }
+    .card-title { font-size: 14px; }
+    .card-body { font-size: 13px; overflow-wrap: break-word; word-break: break-word; }
+    /* Table */
+    table { font-size: 11px; display: block; overflow-x: auto; width: 100%; max-width: 100%; }
+    th, td { padding: 6px 8px; white-space: normal; word-break: break-word; min-width: 70px; }
+    /* Grid inline fix */
+    .card div[style*="grid-template-columns"] { grid-template-columns: 1fr !important; }
+    .card div[style*="display:grid"] { display: flex !important; flex-direction: column !important; }
+    /* Q&A */
+    .qa-item { border-radius: 10px; }
+    .qa-q { padding: 13px 14px; font-size: 13px; gap: 8px; }
+    .qa-a { font-size: 13px; padding: 12px 14px 14px; overflow-wrap: break-word; }
+    .qnum { min-width: 22px; height: 22px; font-size: 10px; border-radius: 5px; }
+    .qa-grid2 { grid-template-columns: 1fr !important; }
+    .qa-feature-grid { grid-template-columns: 1fr !important; }
+    .qa-benefit { gap: 8px; }
+    .benefit-icon { min-width: 28px; height: 28px; font-size: 13px; }
+    .qa-app { gap: 8px; }
+    .qa-example { padding: 10px 12px; font-size: 12px; }
+    /* SVG */
+    svg { max-width: 100%; height: auto; overflow: hidden; }
+    /* Lộ trình */
+    .phase { gap: 10px; }
+    .phase-num { min-width: 32px; height: 32px; font-size: 13px; border-radius: 9px; }
+    .phase-title { font-size: 14px; }
+    .phase-body { font-size: 13px; }
+    .phase-time { font-size: 11px; }
+    .script-box { font-size: 12px; padding: 10px 12px; }
+    /* Phản đối */
+    .objection { padding: 12px 13px; border-radius: 8px; }
+    .obj-q { font-size: 13px; }
+    .obj-a { font-size: 13px; }
+    /* Tags */
+    .tag { font-size: 10px; padding: 2px 7px; }
+    /* So sánh */
+    .compare-grid { grid-template-columns: 1fr; }
+    .compare-col { padding: 12px; }
+    .compare-item { font-size: 12px; }
+    /* Footer */
+    footer { padding: 20px 16px; font-size: 11px; }
+  }
+
+  /* ── GLOBAL TOP NAV ── */
+  .global-nav {
+    background: var(--primary);
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: 0 2px 16px rgba(0,0,0,0.25);
+  }
+  .global-logo {
+    font-size: 15px; font-weight: 700; color: #fff;
+    letter-spacing: .02em; flex-shrink: 0;
+  }
+  .global-logo span { color: var(--accent); }
+  .global-tabs { display: flex; gap: 4px; }
+  .global-tab {
+    display: flex; align-items: center; gap: 7px;
+    padding: 7px 18px; font-size: 13px; font-weight: 500;
+    color: rgba(255,255,255,0.5); border-radius: 20px;
+    border: 1px solid transparent; cursor: pointer;
+    background: transparent; font-family: inherit;
+    transition: all .2s;
+  }
+  .global-tab i { font-size: 15px; }
+  .global-tab:hover { color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.08); }
+  .global-tab.active { color: var(--primary); background: var(--accent); border-color: var(--accent); font-weight: 600; }
+
+  /* ── QUY ĐỊNH CSS ── */
+  .rules-hero {
+    background: var(--primary); color: #fff;
+    padding: 48px 40px 40px; position: relative; overflow: hidden;
+  }
+  .rules-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:300px; height:300px; border-radius:50%; background:rgba(232,160,32,0.1); }
+  .rules-hero::after  { content:''; position:absolute; bottom:-50px; left:50px; width:180px; height:180px; border-radius:50%; background:rgba(83,74,183,0.12); }
+  .rules-hero-inner { max-width:860px; margin:0 auto; position:relative; z-index:1; }
+  .rules-hero h2 { font-family:'Playfair Display',serif; font-size:34px; color:#fff; margin-bottom:10px; }
+  .rules-hero h2 span { color:var(--accent); }
+  .rules-motto {
+    font-size:18px; font-style:italic; color:rgba(255,255,255,0.75);
+    border-left:3px solid var(--accent); padding-left:16px;
+    margin-top:20px; line-height:1.7; max-width:620px;
+  }
+  .rules-motto cite { display:block; font-size:13px; font-style:normal; color:rgba(255,255,255,0.45); margin-top:6px; }
+
+  .rules-main { max-width:860px; margin:0 auto; padding:36px 40px; flex:1; }
+
+  /* Nhóm quy tắc */
+  .rule-group { margin-bottom:36px; }
+  .rule-group-header {
+    display:flex; align-items:center; gap:12px;
+    margin-bottom:16px; padding-bottom:10px;
+    border-bottom:2px solid var(--border);
+  }
+  .rule-group-icon {
+    width:40px; height:40px; border-radius:10px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:18px; flex-shrink:0;
+  }
+  .rule-group-title { font-size:17px; font-weight:700; color:var(--primary); }
+  .rule-group-desc { font-size:13px; color:var(--text-muted); margin-top:1px; }
+
+  /* Rule card */
+  .rule-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:18px 20px; margin-bottom:10px;
+    display:flex; align-items:flex-start; gap:16px;
+    transition:box-shadow .18s, border-color .18s;
+  }
+  .rule-card:hover { box-shadow:0 2px 12px rgba(0,0,0,0.06); border-color: var(--accent2); }
+  .rule-num {
+    min-width:32px; height:32px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:13px; font-weight:700; flex-shrink:0;
+  }
+  .rule-body { flex:1; }
+  .rule-title { font-size:14px; font-weight:600; color:var(--primary); margin-bottom:4px; }
+  .rule-desc { font-size:13px; color:var(--text-muted); line-height:1.75; }
+  .rule-emphasis {
+    display:inline-block; font-size:12px; font-weight:600;
+    font-style:italic; color:var(--accent2);
+    margin-top:6px; padding:3px 10px;
+    background:var(--blue-light); border-radius:4px;
+  }
+
+  /* Cam kết */
+  .rules-pledge {
+    background:var(--primary); border-radius:14px;
+    padding:28px 32px; margin-top:12px; text-align:center;
+  }
+  .rules-pledge-title { font-size:15px; font-weight:700; color:var(--accent); margin-bottom:10px; text-transform:uppercase; letter-spacing:.08em; }
+  .rules-pledge-text { font-size:14px; color:rgba(255,255,255,0.75); line-height:1.85; max-width:560px; margin:0 auto 16px; }
+  .rules-pledge-sig { font-size:13px; color:rgba(255,255,255,0.35); font-style:italic; }
+
+  .rules-footer { background:var(--primary); color:rgba(255,255,255,0.4); text-align:center; padding:20px 40px; font-size:12px; }
+  .rules-footer strong { color:#fff; }
+
+  @media (max-width:768px) {
+    .rules-hero { padding:36px 20px 32px; }
+    .rules-hero h2 { font-size:26px; }
+    .rules-motto { font-size:15px; }
+    .rules-main { padding:24px 16px; }
+    .rules-pledge { padding:20px 18px; }
+  }
+
+  /* ── ORG CHART CSS ── */
+  .org-hero {
+    background: var(--primary); color: #fff;
+    padding: 40px 40px 32px; position: relative; overflow: hidden;
+  }
+  .org-hero::before { content:''; position:absolute; top:-60px; right:-60px; width:260px; height:260px; border-radius:50%; background:rgba(232,160,32,0.1); }
+  .org-hero::after  { content:''; position:absolute; bottom:-50px; left:50px; width:160px; height:160px; border-radius:50%; background:rgba(45,106,159,0.12); }
+  .org-hero-inner { max-width:1200px; margin:0 auto; position:relative; z-index:1; }
+  .org-hero h2 { font-family:'Playfair Display',serif; font-size:32px; color:#fff; margin-bottom:6px; }
+  .org-hero h2 span { color:var(--accent); }
+  .org-hero p { font-size:14px; color:rgba(255,255,255,0.6); }
+  .org-hero-stats { display:flex; gap:20px; margin-top:20px; flex-wrap:wrap; }
+  .org-hero-stat { font-size:13px; color:rgba(255,255,255,0.5); }
+  .org-hero-stat strong { color:#fff; display:block; font-size:20px; font-weight:700; }
+
+  /* filter bar */
+  .filter-bar { background:var(--surface); border-bottom:1px solid var(--border); padding:12px 40px; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+  .filter-label { font-size:12px; color:var(--text-muted); font-weight:500; margin-right:4px; white-space:nowrap; }
+  .filter-btn { padding:5px 12px; font-size:12px; font-weight:500; border:1px solid var(--border); border-radius:20px; background:transparent; color:var(--text-muted); cursor:pointer; transition:all .18s; white-space:nowrap; }
+  .filter-btn:hover { border-color:var(--accent2); color:var(--accent2); }
+  .filter-btn.on { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .view-toggle { margin-left:auto; display:flex; gap:6px; flex-shrink:0; }
+  .view-btn { width:32px; height:32px; border:1px solid var(--border); border-radius:8px; background:transparent; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--text-muted); font-size:15px; transition:all .18s; }
+  .view-btn:hover, .view-btn.on { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  /* main area */
+  /* org main defined above */
+
+  /* stats row */
+  .stats-row { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:24px; }
+  .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:12px 8px; text-align:center; }
+  .stat-num { font-size:22px; font-weight:700; }
+  .stat-label { font-size:11px; color:var(--text-muted); margin-top:2px; }
+
+  /* level badges */
+  .lvl-badge { display:inline-flex; align-items:center; gap:4px; font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; padding:3px 9px; border-radius:4px; }
+  .lvl-1 { background:var(--amber-light); color:var(--amber); }
+  .lvl-2 { background:var(--purple-light); color:var(--purple); }
+  .lvl-3 { background:var(--teal-light); color:var(--teal); }
+  .lvl-4 { background:#e6f1fb; color:#185fa5; }
+  .lvl-5 { background:var(--green-light); color:var(--green); }
+
+  /* tree */
+  .tree { list-style:none; }
+  .tree-root { padding-left:0; }
+  .tree li { position:relative; }
+  .tree-node { display:flex; align-items:center; gap:12px; background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:13px 16px; margin:5px 0; transition:box-shadow .18s,border-color .18s; cursor:default; }
+  .tree-node:hover { border-color:var(--accent2); box-shadow:0 2px 10px rgba(0,0,0,0.06); }
+  .node-avatar { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; flex-shrink:0; }
+  .av-1 { background:var(--amber-light); color:var(--amber); }
+  .av-2 { background:var(--purple-light); color:var(--purple); }
+  .av-3 { background:var(--teal-light); color:var(--teal); }
+  .av-4 { background:#e6f1fb; color:#185fa5; }
+  .av-5 { background:var(--green-light); color:var(--green); }
+  .node-info { flex:1; min-width:0; }
+  .node-name { font-size:14px; font-weight:600; color:var(--text); }
+  .node-role { font-size:12px; color:var(--text-muted); margin-top:1px; }
+  .node-meta { display:flex; gap:8px; margin-top:5px; flex-wrap:wrap; align-items:center; }
+  .node-right { display:flex; align-items:center; gap:8px; margin-left:auto; flex-shrink:0; }
+  .node-count { font-size:11px; color:var(--text-muted); background:var(--bg); padding:3px 9px; border-radius:10px; border:1px solid var(--border); white-space:nowrap; }
+  .toggle-btn { width:26px; height:26px; border-radius:50%; border:1px solid var(--border); background:var(--bg); cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--text-muted); transition:all .18s; flex-shrink:0; }
+  .toggle-btn:hover { background:var(--primary); color:#fff; border-color:var(--primary); }
+  .toggle-btn.collapsed { transform:rotate(-90deg); }
+  .tree-children { margin-left:28px; padding-left:16px; border-left:2px solid var(--border); }
+  .tree-children.hidden { display:none; }
+  .tree-children > li::before { content:''; position:absolute; left:-18px; top:24px; width:16px; height:2px; background:var(--border); }
+
+  /* Màu đường line theo cấp cha */
+  .tree-node[data-level="1"] ~ .tree-children { border-left-color: #EF9F27; }
+  .tree-node[data-level="1"] ~ .tree-children > li::before { background: #EF9F27; }
+  .tree-node[data-level="2"] ~ .tree-children { border-left-color: #7F77DD; }
+  .tree-node[data-level="2"] ~ .tree-children > li::before { background: #7F77DD; }
+  .tree-node[data-level="3"] ~ .tree-children { border-left-color: #1D9E75; }
+  .tree-node[data-level="3"] ~ .tree-children > li::before { background: #1D9E75; }
+  .tree-node[data-level="4"] ~ .tree-children { border-left-color: #378ADD; }
+  .tree-node[data-level="4"] ~ .tree-children > li::before { background: #378ADD; }
+
+  /* card view */
+  .tree-view-wrap { display:block; }
+  .card-view-wrap { display:none; }
+  .level-section { margin-bottom:32px; }
+  .level-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; padding-bottom:8px; border-bottom:1px solid var(--border); }
+  .level-title { font-size:15px; font-weight:600; color:var(--primary); }
+  .level-count { font-size:12px; color:var(--text-muted); background:var(--bg); padding:3px 10px; border-radius:10px; border:1px solid var(--border); }
+  .card-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; }
+  .member-card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 14px; text-align:center; transition:all .18s; }
+  .member-card:hover { border-color:var(--accent2); box-shadow:0 4px 14px rgba(0,0,0,0.07); transform:translateY(-2px); }
+  .card-avatar { width:52px; height:52px; border-radius:50%; margin:0 auto 10px; display:flex; align-items:center; justify-content:center; font-size:16px; font-weight:700; }
+  .card-name { font-size:13px; font-weight:600; color:var(--text); margin-bottom:3px; }
+  .card-role { font-size:11px; color:var(--text-muted); margin-bottom:8px; }
+  .card-sub { font-size:11px; color:var(--text-muted); margin-top:5px; }
+
+  /* org footer */
+  .org-footer {
+    background: var(--primary);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 24px 40px;
+    font-size: 12px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  #page-org {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  #page-org .org-main { flex: 1; }
+
+  #page-rules {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  #page-rules .rules-main { flex: 1; }
+  .org-footer strong { color:#fff; }
+
+  /* ── ORG RESPONSIVE ── */
+  @media (max-width:768px) {
+    .org-hero { padding:28px 20px 24px; }
+    .org-hero h2 { font-size:26px; }
+    .filter-bar { padding:10px 16px; }
+    .org-main { padding:20px 16px; }
+    .global-nav { padding:0 16px; }
+    .tree-children { margin-left:14px; padding-left:10px; }
+    .card-grid { grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); }
+    .stats-row { grid-template-columns:repeat(5,1fr); gap:6px; }
+    .stat-num { font-size:18px; }
+    .stat-label { font-size:10px; }
+    .stat-card { padding:10px 6px; }
+  }
+  @media (max-width:480px) {
+    .global-tab span { display:none; }
+    .node-meta { display:none; }
+    .stats-row { grid-template-columns:repeat(5,1fr); gap:4px; }
+    .stat-num { font-size:16px; }
+    .stat-label { font-size:9px; }
+    .stat-card { padding:8px 4px; border-radius:8px; }
+    .card-grid { grid-template-columns:repeat(2,1fr); }
+    .filter-bar { gap:5px; }
+    .filter-btn { padding:4px 9px; font-size:11px; }
+  }
+  /* ── HOME PAGE ── */
+  #page-home { min-height:100vh; display:flex; flex-direction:column; background:var(--primary); overflow:hidden; }
+
+  /* Hero */
+  .home-hero {
+    position:relative; padding:60px 40px 48px; overflow:hidden;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    flex-shrink:0;
+  }
+  .home-hero-particles { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+  .particle {
+    position:absolute; border-radius:50%; opacity:.15;
+    animation: float linear infinite;
+  }
+  @keyframes float {
+    0%   { transform: translateY(100vh) rotate(0deg); opacity:0; }
+    10%  { opacity:.15; }
+    90%  { opacity:.15; }
+    100% { transform: translateY(-100px) rotate(720deg); opacity:0; }
+  }
+  .home-hero-inner { max-width:860px; margin:0 auto; position:relative; z-index:1; text-align:center; }
+  .home-hero-badge {
+    display:inline-flex; align-items:center; gap:6px;
+    background:rgba(232,160,32,0.15); border:1px solid rgba(232,160,32,0.3);
+    color:var(--accent); font-size:12px; font-weight:600; padding:6px 16px;
+    border-radius:20px; margin-bottom:24px; letter-spacing:.04em;
+  }
+  .home-hero h1 {
+    font-family:'Playfair Display',serif; font-size:52px; color:#fff;
+    line-height:1.15; margin-bottom:16px;
+  }
+  .home-hero h1 span { color:var(--accent); }
+  .home-hero-sub { font-size:16px; color:rgba(255,255,255,0.55); max-width:500px; margin:0 auto 36px; line-height:1.7; }
+
+  /* Stats row */
+  .home-stats { display:flex; gap:0; justify-content:center; margin-bottom:36px; flex-wrap:wrap; }
+  .home-stat { padding:16px 28px; text-align:center; border-right:1px solid rgba(255,255,255,0.1); }
+  .home-stat:last-child { border-right:none; }
+  .home-stat-num { font-size:28px; font-weight:800; color:#fff; font-family:'Playfair Display',serif; }
+  .home-stat-num span { color:var(--accent); }
+  .home-stat-label { font-size:11px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:.06em; margin-top:2px; }
+
+  /* CTA buttons */
+  .home-cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .home-btn {
+    display:inline-flex; align-items:center; gap:8px;
+    padding:12px 24px; border-radius:10px; font-size:14px; font-weight:600;
+    cursor:pointer; border:none; font-family:inherit; transition:all .2s;
+    text-decoration:none;
+  }
+  .home-btn-primary { background:var(--accent); color:var(--primary); }
+  .home-btn-primary:hover { background:#f0b030; transform:translateY(-1px); box-shadow:0 6px 20px rgba(232,160,32,0.35); }
+  .home-btn-secondary { background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.8); border:1px solid rgba(255,255,255,0.15); }
+  .home-btn-secondary:hover { background:rgba(255,255,255,0.14); }
+
+  /* ROADMAP */
+  .home-body { background:var(--bg); flex:1; padding:48px 40px; }
+  .home-body-inner { max-width:860px; margin:0 auto; }
+  .home-section-label { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .home-section-title { font-family:'Playfair Display',serif; font-size:28px; color:var(--primary); margin-bottom:32px; }
+
+  /* Roadmap timeline */
+  .roadmap { position:relative; padding-left:40px; }
+  .roadmap::before {
+    content:''; position:absolute; left:16px; top:8px; bottom:8px; width:2px;
+    background: linear-gradient(to bottom, var(--accent), var(--purple), var(--teal), var(--blue), var(--green));
+    border-radius:2px;
+  }
+  .rm-step {
+    position:relative; margin-bottom:28px;
+    opacity:0; transform:translateX(-20px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .rm-step.visible { opacity:1; transform:translateX(0); }
+  .rm-dot {
+    position:absolute; left:-32px; top:14px;
+    width:18px; height:18px; border-radius:50%; border:3px solid var(--bg);
+    display:flex; align-items:center; justify-content:center;
+    font-size:9px; font-weight:800; color:#fff;
+    box-shadow:0 0 0 2px currentColor;
+  }
+  .rm-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:20px 22px; cursor:pointer; transition:all .2s;
+    position:relative; overflow:hidden;
+  }
+  .rm-card::before {
+    content:''; position:absolute; left:0; top:0; bottom:0; width:4px;
+    border-radius:4px 0 0 4px;
+  }
+  .rm-card:hover { transform:translateX(6px); box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+  .rm-header { display:flex; align-items:center; gap:12px; margin-bottom:8px; }
+  .rm-icon { width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:16px; flex-shrink:0; }
+  .rm-title { font-size:15px; font-weight:700; color:var(--primary); }
+  .rm-badge { margin-left:auto; font-size:10px; font-weight:600; padding:3px 10px; border-radius:10px; white-space:nowrap; }
+  .rm-desc { font-size:13px; color:var(--text-muted); line-height:1.7; margin-bottom:10px; }
+  .rm-tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .rm-tag { font-size:11px; padding:3px 10px; border-radius:6px; font-weight:500; background:var(--bg); color:var(--text-muted); border:1px solid var(--border); }
+  .rm-arrow { position:absolute; right:18px; top:50%; transform:translateY(-50%); font-size:18px; color:var(--border); transition:all .2s; }
+  .rm-card:hover .rm-arrow { color:var(--accent2); transform:translateY(-50%) translateX(3px); }
+
+  /* Mini feature cards */
+  .home-features { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:32px; }
+  .feat-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:12px;
+    padding:18px 16px; text-align:center;
+    opacity:0; transform:translateY(16px);
+    transition: opacity .4s ease, transform .4s ease;
+  }
+  .feat-card.visible { opacity:1; transform:translateY(0); }
+  .feat-icon { font-size:28px; margin-bottom:10px; display:block; }
+  .feat-title { font-size:13px; font-weight:700; color:var(--primary); margin-bottom:4px; }
+  .feat-desc { font-size:12px; color:var(--text-muted); line-height:1.6; }
+
+  /* Ticker */
+  .home-ticker {
+    background:rgba(232,160,32,0.08); border-top:1px solid rgba(232,160,32,0.15);
+    border-bottom:1px solid rgba(232,160,32,0.15);
+    padding:10px 0; overflow:hidden; flex-shrink:0; position:relative;
+  }
+  .ticker-track {
+    display:flex; gap:0; white-space:nowrap;
+    animation: ticker 30s linear infinite;
+  }
+  .ticker-track:hover { animation-play-state:paused; }
+  @keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+  .ticker-item { display:inline-flex; align-items:center; gap:6px; padding:0 28px; font-size:13px; color:rgba(255,255,255,0.6); }
+  .ticker-item strong { color:var(--accent); }
+  .ticker-sep { color:rgba(255,255,255,0.2); }
+
+  /* home footer */
+  .home-footer { background:var(--primary); color:rgba(255,255,255,0.35); text-align:center; padding:20px 40px; font-size:12px; }
+  .home-footer strong { color:rgba(255,255,255,0.7); }
+
+  @media (max-width:768px) {
+    .home-hero { padding:48px 20px 36px; }
+    .home-hero h1 { font-size:36px; }
+    .home-body { padding:32px 20px; }
+    .home-features { grid-template-columns:1fr 1fr; }
+    .home-stat { padding:12px 16px; }
+    .home-stat-num { font-size:22px; }
+  }
+  @media (max-width:480px) {
+    .home-hero h1 { font-size:28px; }
+    .home-hero-sub { font-size:14px; }
+    .home-features { grid-template-columns:1fr; }
+    .home-stats { gap:0; }
+    .home-stat { padding:10px 12px; flex:1; }
+    .roadmap { padding-left:32px; }
+    .rm-dot { left:-26px; width:14px; height:14px; }
+  }
+  .glossary-hero {
+    background: var(--primary); color: #fff;
+    padding: 48px 40px 40px; position: relative; overflow: hidden;
+  }
+  .glossary-hero::before { content:''; position:absolute; top:-80px; right:-80px; width:300px; height:300px; border-radius:50%; background:rgba(83,74,183,0.12); }
+  .glossary-hero::after  { content:''; position:absolute; bottom:-50px; left:50px; width:180px; height:180px; border-radius:50%; background:rgba(232,160,32,0.08); }
+  .glossary-hero-inner { max-width:860px; margin:0 auto; position:relative; z-index:1; }
+  .glossary-hero h2 { font-family:'Playfair Display',serif; font-size:34px; color:#fff; margin-bottom:8px; }
+  .glossary-hero h2 span { color:var(--accent); }
+  .glossary-hero p { font-size:14px; color:rgba(255,255,255,0.6); }
+
+  /* Search */
+  .glossary-search-wrap { background:var(--surface); border-bottom:1px solid var(--border); padding:16px 40px; position:sticky; top:48px; z-index:90; }
+  .glossary-search-inner { max-width:860px; margin:0 auto; display:flex; gap:10px; align-items:center; }
+  .glossary-search {
+    flex:1; height:42px; border:1px solid var(--border); border-radius:10px;
+    padding:0 16px 0 40px; font-size:14px; font-family:inherit;
+    background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b80' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E") no-repeat 12px center;
+    color:var(--text); outline:none; transition:border-color .2s;
+  }
+  .glossary-search:focus { border-color:var(--accent2); }
+  .glossary-count { font-size:12px; color:var(--text-muted); white-space:nowrap; }
+
+  /* Filter chips */
+  .glossary-filters { display:flex; gap:6px; flex-wrap:wrap; margin-top:10px; }
+  .glossary-chip {
+    padding:4px 12px; font-size:12px; font-weight:500; border-radius:20px;
+    border:1px solid var(--border); background:transparent; color:var(--text-muted);
+    cursor:pointer; transition:all .18s; font-family:inherit;
+  }
+  .glossary-chip:hover { border-color:var(--accent2); color:var(--accent2); }
+  .glossary-chip.on { background:var(--primary); color:#fff; border-color:var(--primary); }
+
+  /* Main */
+  .glossary-main { max-width:860px; margin:0 auto; padding:28px 40px; flex:1; }
+
+  /* Group */
+  .gl-group { margin-bottom:32px; }
+  .gl-group-title {
+    font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em;
+    color:var(--text-muted); margin-bottom:12px; padding-bottom:8px;
+    border-bottom:1px solid var(--border); display:flex; align-items:center; gap:8px;
+  }
+  .gl-group-dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+
+  /* Term card */
+  .gl-card {
+    background:var(--surface); border:1px solid var(--border); border-radius:10px;
+    padding:14px 18px; margin-bottom:8px; display:flex; gap:14px; align-items:flex-start;
+    transition:border-color .18s, box-shadow .18s;
+  }
+  .gl-card:hover { border-color:var(--accent2); box-shadow:0 2px 10px rgba(0,0,0,0.05); }
+  .gl-card.hidden { display:none; }
+  .gl-abbr {
+    min-width:72px; font-size:14px; font-weight:700; color:var(--primary);
+    font-family:'Playfair Display',serif; flex-shrink:0; padding-top:1px;
+  }
+  .gl-body { flex:1; }
+  .gl-full { font-size:13px; font-weight:600; color:var(--text); margin-bottom:3px; }
+  .gl-desc { font-size:13px; color:var(--text-muted); line-height:1.7; }
+  .gl-tag {
+    display:inline-block; font-size:10px; font-weight:600; padding:2px 8px;
+    border-radius:4px; margin-top:5px;
+  }
+
+  /* No results */
+  .gl-empty { text-align:center; padding:48px 20px; color:var(--text-muted); display:none; }
+  .gl-empty i { font-size:40px; display:block; margin-bottom:12px; opacity:.3; }
+
+  /* Footer */
+  .glossary-footer { background:var(--primary); color:rgba(255,255,255,0.4); text-align:center; padding:20px 40px; font-size:12px; }
+  .glossary-footer strong { color:#fff; }
+
+  #page-glossary { min-height:100vh; display:flex; flex-direction:column; }
+  #page-glossary .glossary-main { flex:1; }
+
+  @media (max-width:768px) {
+    .glossary-hero { padding:36px 20px 28px; }
+    .glossary-hero h2 { font-size:26px; }
+    .glossary-search-wrap { padding:12px 16px; top:48px; }
+    .glossary-main { padding:20px 16px; }
+    .gl-abbr { min-width:58px; font-size:13px; }
+  }
+  @media (max-width:480px) {
+    .gl-card { flex-direction:column; gap:6px; padding:12px 14px; }
+    .gl-abbr { font-size:15px; }
+    .glossary-footer { padding:16px; font-size:11px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- GLOBAL TOP NAV -->
+<header class="global-nav">
+  <span class="global-logo">Digital<span>Era</span></span>
+  <div class="global-tabs">
+    <button class="global-tab active" onclick="showPage('home', this)">
+      <i class="ti ti-home"></i><span>Home</span>
+    </button>
+    <button class="global-tab" onclick="showPage('doc', this)">
+      <i class="ti ti-book"></i><span>Tài liệu</span>
+    </button>
+    <button class="global-tab" onclick="showPage('org', this)">
+      <i class="ti ti-sitemap"></i><span>Tổ chức</span>
+    </button>
+    <button class="global-tab" onclick="showPage('rules', this)">
+      <i class="ti ti-shield-check"></i><span>Quy định</span>
+    </button>
+    <button class="global-tab" onclick="showPage('glossary', this)">
+      <i class="ti ti-vocabulary"></i><span>Từ viết tắt</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ PAGE 0: HOME ══════════ -->
+<div class="page active" id="page-home">
+
+  <!-- TICKER -->
+  <div class="home-ticker">
+    <div class="ticker-track" id="ticker">
+      <span class="ticker-item"><strong>₿ BTC</strong> $126,000 ATH</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Ξ ETH</strong> $4,950 ATH</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>₮ USDT</strong> Stablecoin #1</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>PWC App</strong> PayWithCrypto</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Blockchain</strong> Công nghệ 4.0</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>DeFi</strong> Tài chính phi tập trung</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>BTC</strong> 12 năm đạt $1,000 tỷ</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Web3</strong> Internet thế hệ mới</span><span class="ticker-sep">·</span>
+      <!-- lặp lại để cuộn vô tận -->
+      <span class="ticker-item"><strong>₿ BTC</strong> $126,000 ATH</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Ξ ETH</strong> $4,950 ATH</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>₮ USDT</strong> Stablecoin #1</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>PWC App</strong> PayWithCrypto</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Blockchain</strong> Công nghệ 4.0</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>DeFi</strong> Tài chính phi tập trung</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>BTC</strong> 12 năm đạt $1,000 tỷ</span><span class="ticker-sep">·</span>
+      <span class="ticker-item"><strong>Web3</strong> Internet thế hệ mới</span><span class="ticker-sep">·</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="home-hero">
+    <div class="home-hero-particles" id="particles"></div>
+    <div class="home-hero-inner">
+      <div class="home-hero-badge"><i class="ti ti-rocket"></i> Chào mừng đến với Digital Era</div>
+      <h1>Kỷ nguyên số<br><span>đã bắt đầu</span></h1>
+      <p class="home-hero-sub">Nền tảng kiến thức Crypto & Blockchain — từ cơ bản đến thực chiến. Học đúng, hiểu sâu, hành động nhanh.</p>
+
+      <div class="home-stats">
+        <div class="home-stat">
+          <div class="home-stat-num" id="count-terms">0<span>+</span></div>
+          <div class="home-stat-label">Thuật ngữ</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-num" id="count-qa">0<span>+</span></div>
+          <div class="home-stat-label">Câu hỏi Q&A</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-num" id="count-rules">0</div>
+          <div class="home-stat-label">Nguyên tắc</div>
+        </div>
+        <div class="home-stat">
+          <div class="home-stat-num" id="count-pages">0</div>
+          <div class="home-stat-label">Chủ đề</div>
+        </div>
+      </div>
+
+      <div class="home-cta">
+        <button class="home-btn home-btn-primary" onclick="goDoc()">
+          <i class="ti ti-book"></i> Bắt đầu học ngay
+        </button>
+        <button class="home-btn home-btn-secondary" onclick="goGlossary()">
+          <i class="ti ti-vocabulary"></i> Tra từ viết tắt
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP + FEATURES -->
+  <div class="home-body">
+    <div class="home-body-inner">
+
+      <div class="home-section-label">Lộ trình học tập</div>
+      <div class="home-section-title">Roadmap — 4 bước làm chủ kiến thức</div>
+
+      <div class="roadmap" id="roadmap">
+
+        <div class="rm-step" style="transition-delay:.1s">
+          <div class="rm-dot" style="background:var(--amber);box-shadow:0 0 0 2px var(--amber)">1</div>
+          <div class="rm-card" onclick="goDoc()" style="border-left-color:var(--amber)">
+            <div class="rm-card" style="border:none;padding:0;background:transparent">
+              <div class="rm-card::before" style="background:var(--amber)"></div>
+            </div>
+            <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--amber);border-radius:4px 0 0 4px"></div>
+            <div class="rm-header">
+              <div class="rm-icon" style="background:var(--amber-light);color:var(--amber)"><i class="ti ti-book-2"></i></div>
+              <div class="rm-title">Kiến thức nền tảng</div>
+              <span class="rm-badge" style="background:var(--amber-light);color:var(--amber)">Bước 1</span>
+            </div>
+            <div class="rm-desc">Hiểu rõ Crypto là gì, Blockchain hoạt động ra sao, sự khác biệt giữa BTC / ETH / USDT. Nền tảng vững chắc trước khi bước tiếp.</div>
+            <div class="rm-tags">
+              <span class="rm-tag">Cryptocurrency</span>
+              <span class="rm-tag">Blockchain</span>
+              <span class="rm-tag">BTC · ETH · USDT</span>
+              <span class="rm-tag">PWC App</span>
+            </div>
+            <i class="ti ti-arrow-right rm-arrow"></i>
+          </div>
+        </div>
+
+        <div class="rm-step" style="transition-delay:.2s">
+          <div class="rm-dot" style="background:var(--purple);box-shadow:0 0 0 2px var(--purple)">2</div>
+          <div class="rm-card" onclick="goDoc('qanda')">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--purple);border-radius:4px 0 0 4px"></div>
+            <div class="rm-header">
+              <div class="rm-icon" style="background:var(--purple-light);color:var(--purple)"><i class="ti ti-message-question"></i></div>
+              <div class="rm-title">Q&A 15 câu hỏi thực chiến</div>
+              <span class="rm-badge" style="background:var(--purple-light);color:var(--purple)">Bước 2</span>
+            </div>
+            <div class="rm-desc">15 câu hỏi thường gặp nhất khi chia sẻ về Crypto — có đầy đủ câu trả lời, ví dụ thực tế và hình minh hoạ để tự tin trình bày.</div>
+            <div class="rm-tags">
+              <span class="rm-tag">15 câu hỏi</span>
+              <span class="rm-tag">Ví dụ thực tế</span>
+              <span class="rm-tag">So sánh</span>
+              <span class="rm-tag">Minh hoạ SVG</span>
+            </div>
+            <i class="ti ti-arrow-right rm-arrow"></i>
+          </div>
+        </div>
+
+        <div class="rm-step" style="transition-delay:.3s">
+          <div class="rm-dot" style="background:var(--teal);box-shadow:0 0 0 2px var(--teal)">3</div>
+          <div class="rm-card" onclick="goDoc('loTrinh')">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--teal);border-radius:4px 0 0 4px"></div>
+            <div class="rm-header">
+              <div class="rm-icon" style="background:var(--teal-light);color:var(--teal)"><i class="ti ti-map"></i></div>
+              <div class="rm-title">Lộ trình & Kỹ năng chia sẻ</div>
+              <span class="rm-badge" style="background:var(--teal-light);color:var(--teal)">Bước 3</span>
+            </div>
+            <div class="rm-desc">Quy trình 4 giai đoạn để chia sẻ kiến thức hiệu quả cho người mới — từ chuẩn bị, mở đầu, nội dung chính đến kỹ năng chốt và xử lý phản đối.</div>
+            <div class="rm-tags">
+              <span class="rm-tag">4 giai đoạn</span>
+              <span class="rm-tag">Script mẫu</span>
+              <span class="rm-tag">Kỹ năng chốt</span>
+              <span class="rm-tag">Xử lý phản đối</span>
+            </div>
+            <i class="ti ti-arrow-right rm-arrow"></i>
+          </div>
+        </div>
+
+        <div class="rm-step" style="transition-delay:.4s">
+          <div class="rm-dot" style="background:var(--blue);box-shadow:0 0 0 2px var(--blue)">4</div>
+          <div class="rm-card" onclick="goRules()">
+            <div style="position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--blue);border-radius:4px 0 0 4px"></div>
+            <div class="rm-header">
+              <div class="rm-icon" style="background:#e6f1fb;color:var(--blue)"><i class="ti ti-shield-check"></i></div>
+              <div class="rm-title">Nguyên tắc & Quy định Team</div>
+              <span class="rm-badge" style="background:#e6f1fb;color:var(--blue)">Bước 4</span>
+            </div>
+            <div class="rm-desc">6 nguyên tắc KHÔNG — cam kết nền tảng để Team vận hành minh bạch, chuyên nghiệp và bền vững. Hiểu và thực hiện đúng là điều kiện tham gia.</div>
+            <div class="rm-tags">
+              <span class="rm-tag">6 Nguyên tắc KHÔNG</span>
+              <span class="rm-tag">Cam kết thành viên</span>
+              <span class="rm-tag">Văn hoá Team</span>
+            </div>
+            <i class="ti ti-arrow-right rm-arrow"></i>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- FEATURES -->
+      <div class="home-section-label" style="margin-top:44px">Công cụ hỗ trợ</div>
+      <div class="home-section-title" style="margin-bottom:20px">Tất cả trong một nền tảng</div>
+
+      <div class="home-features">
+        <div class="feat-card" style="transition-delay:.1s">
+          <span class="feat-icon">📚</span>
+          <div class="feat-title">Tài liệu đào tạo</div>
+          <div class="feat-desc">Kiến thức nền, Q&A 15 câu, lộ trình và kỹ năng chia sẻ đầy đủ</div>
+        </div>
+        <div class="feat-card" style="transition-delay:.2s">
+          <span class="feat-icon">🏢</span>
+          <div class="feat-title">Sơ đồ tổ chức</div>
+          <div class="feat-desc">Cấu trúc cấp bậc Team — xem dạng cây hoặc thẻ, lọc theo cấp</div>
+        </div>
+        <div class="feat-card" style="transition-delay:.3s">
+          <span class="feat-icon">🔤</span>
+          <div class="feat-title">Từ điển thuật ngữ</div>
+          <div class="feat-desc">Tra cứu nhanh 24+ từ viết tắt — tìm kiếm realtime theo chủ đề</div>
+        </div>
+        <div class="feat-card" style="transition-delay:.4s">
+          <span class="feat-icon">🛡️</span>
+          <div class="feat-title">Nguyên tắc 6 Không</div>
+          <div class="feat-desc">Quy định nền tảng để Team vận hành minh bạch và bền vững</div>
+        </div>
+        <div class="feat-card" style="transition-delay:.5s">
+          <span class="feat-icon">📱</span>
+          <div class="feat-title">Responsive đa thiết bị</div>
+          <div class="feat-desc">Tối ưu trên mobile, tablet và desktop — học mọi lúc mọi nơi</div>
+        </div>
+        <div class="feat-card" style="transition-delay:.6s">
+          <span class="feat-icon">⚡</span>
+          <div class="feat-title">Cập nhật liên tục</div>
+          <div class="feat-desc">Nội dung được bổ sung và cập nhật theo thực tế thị trường</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="home-footer"><strong>Digital Era</strong> — Nền tảng kiến thức Crypto & Blockchain · Tháng 5/2026</div>
+</div>
+
+<!-- ══════════ PAGE 1: TÀI LIỆU ══════════ -->
+<div class="page" id="page-doc">
+
+  <!-- HERO doc -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-badge">Tài liệu đào tạo nội bộ</div>
+      <h1>Digital <span>Era</span></h1>
+      <p>Bộ kiến thức đầy đủ về Crypto, Blockchain và lộ trình chia sẻ cho người mới — cập nhật tháng 5/2026</p>
+      <div class="hero-meta">
+        <div class="hero-meta-item"><strong>15 câu hỏi</strong>Q&A sẵn sàng</div>
+        <div class="hero-meta-item"><strong>4 giai đoạn</strong>Lộ trình chia sẻ</div>
+        <div class="hero-meta-item"><strong>5 bước</strong>Kỹ năng chốt</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUB NAV doc -->
+  <nav class="toc" id="doc-toc">
+    <div class="toc-links">
+      <a href="#kienthuc"><i class="ti ti-book nav-icon"></i><span class="nav-text">Kiến thức nền</span></a>
+      <a href="#qanda"><i class="ti ti-message-question nav-icon"></i><span class="nav-text">Q&amp;A 15 câu</span></a>
+      <a href="#loTrinh"><i class="ti ti-map nav-icon"></i><span class="nav-text">Lộ trình</span></a>
+      <a href="#chot"><i class="ti ti-target nav-icon"></i><span class="nav-text">Kỹ năng chốt</span></a>
+      <a href="#objection"><i class="ti ti-shield nav-icon"></i><span class="nav-text">Phản đối</span></a>
+    </div>
+  </nav>
+
+<div class="container">
+
+  <!-- KIẾN THỨC NỀN -->
+  <section id="kienthuc">
+    <div class="section-label">Phần 1</div>
+    <div class="section-title">Kiến thức nền tảng</div>
+
+    <!-- A. TIỀN MÃ HOÁ -->
+    <div class="card">
+      <div class="card-title" style="color:var(--amber)">A — Tiền mã hoá (Cryptocurrency)</div>
+      <div class="card-body">
+        <p style="margin-bottom:12px">Cryptocurrency là tài sản kỹ thuật số được bảo mật bằng mật mã học (cryptography), hoạt động trên mạng blockchain phi tập trung. Không có ngân hàng trung ương hay chính phủ nào kiểm soát — người dùng tự làm chủ tài sản hoàn toàn.</p>
+
+        <!-- Desktop table -->
+        <table class="coin-table-desktop">
+          <tr><th>Coin</th><th>Ra đời</th><th>Người tạo</th><th>Vai trò</th><th>Tổng cung</th><th>Giá ATH</th></tr>
+          <tr>
+            <td><strong style="color:var(--amber)">₿ BTC</strong></td>
+            <td>2009</td>
+            <td>Satoshi Nakamoto</td>
+            <td>Vàng kỹ thuật số — lưu trữ giá trị dài hạn</td>
+            <td><strong>21 triệu</strong> (cố định vĩnh viễn)</td>
+            <td style="color:var(--teal);font-weight:600">$126,000 (10/2025)</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--purple)">Ξ ETH</strong></td>
+            <td>7/2015</td>
+            <td>Vitalik Buterin</td>
+            <td>Nền tảng Smart Contract, DeFi, NFT</td>
+            <td>Không giới hạn (có cơ chế đốt coin EIP-1559)</td>
+            <td style="color:var(--teal);font-weight:600">$4,950 (8/2025)</td>
+          </tr>
+          <tr>
+            <td><strong style="color:var(--teal)">₮ USDT</strong></td>
+            <td>2014</td>
+            <td>Brock Pierce, Reeve Collins, Craig Selars</td>
+            <td>Stablecoin — neo theo USD 1:1, dùng để thanh toán hàng ngày</td>
+            <td>Phát hành theo dự trữ thực tế</td>
+            <td>~$1 (ổn định)</td>
+          </tr>
+        </table>
+
+        <!-- Mobile cards -->
+        <div class="coin-cards-mobile">
+          <div class="coin-card">
+            <div class="coin-card-header" style="background:var(--amber-light)">
+              <span style="font-size:22px;font-weight:800;color:var(--amber)">₿ BTC</span>
+              <span class="coin-card-year">2009</span>
+            </div>
+            <div class="coin-card-body">
+              <div class="coin-row"><span class="coin-label">Người tạo</span><span>Satoshi Nakamoto</span></div>
+              <div class="coin-row"><span class="coin-label">Vai trò</span><span>Vàng kỹ thuật số — lưu trữ giá trị dài hạn</span></div>
+              <div class="coin-row"><span class="coin-label">Tổng cung</span><span><strong>21 triệu</strong> (cố định vĩnh viễn)</span></div>
+              <div class="coin-row"><span class="coin-label">Giá ATH</span><span style="color:var(--teal);font-weight:600">$126,000 (10/2025)</span></div>
+            </div>
+          </div>
+          <div class="coin-card">
+            <div class="coin-card-header" style="background:var(--purple-light)">
+              <span style="font-size:22px;font-weight:800;color:var(--purple)">Ξ ETH</span>
+              <span class="coin-card-year">7/2015</span>
+            </div>
+            <div class="coin-card-body">
+              <div class="coin-row"><span class="coin-label">Người tạo</span><span>Vitalik Buterin</span></div>
+              <div class="coin-row"><span class="coin-label">Vai trò</span><span>Nền tảng Smart Contract, DeFi, NFT</span></div>
+              <div class="coin-row"><span class="coin-label">Tổng cung</span><span>Không giới hạn (có cơ chế đốt EIP-1559)</span></div>
+              <div class="coin-row"><span class="coin-label">Giá ATH</span><span style="color:var(--teal);font-weight:600">$4,950 (8/2025)</span></div>
+            </div>
+          </div>
+          <div class="coin-card">
+            <div class="coin-card-header" style="background:var(--teal-light)">
+              <span style="font-size:22px;font-weight:800;color:var(--teal)">₮ USDT</span>
+              <span class="coin-card-year">2014</span>
+            </div>
+            <div class="coin-card-body">
+              <div class="coin-row"><span class="coin-label">Người tạo</span><span>Brock Pierce, Reeve Collins, Craig Selars</span></div>
+              <div class="coin-row"><span class="coin-label">Vai trò</span><span>Stablecoin neo theo USD 1:1, thanh toán hàng ngày</span></div>
+              <div class="coin-row"><span class="coin-label">Tổng cung</span><span>Phát hành theo dự trữ thực tế</span></div>
+              <div class="coin-row"><span class="coin-label">Giá ATH</span><span style="font-weight:600">~$1 (ổn định)</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:14px 16px;margin-top:14px">
+          <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);margin-bottom:8px">Ghi chú kỹ thuật</div>
+          <div style="font-size:13px;color:var(--text-muted);line-height:1.8">
+            <strong style="color:var(--primary)">BTC — Tổng cung cố định:</strong> 21 triệu coin được lập trình cứng trong code Bitcoin từ ngày đầu. Không ai — kể cả Satoshi Nakamoto — có thể thay đổi con số này. Đây là yếu tố tạo ra tính khan hiếm có thể kiểm chứng được.<br><br>
+            <strong style="color:var(--primary)">ETH — Cơ chế đốt coin (EIP-1559):</strong> Từ tháng 8/2021, một phần phí giao dịch trên Ethereum được đốt đi vĩnh viễn. Khi mạng lưới sử dụng nhiều, lượng ETH bị đốt có thể vượt lượng phát hành mới — tạo ra áp lực giảm phát tự nhiên.<br><br>
+            <strong style="color:var(--primary)">USDT — Stablecoin phổ biến nhất:</strong> Được sử dụng rộng rãi nhất trong hệ sinh thái crypto nhờ tính ổn định giá. Hoạt động trên nhiều mạng lưới: Ethereum (ERC-20), Tron (TRC-20), BSC, Solana... Phí giao dịch khác nhau tuỳ mạng.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B. BLOCKCHAIN -->
+    <div class="card">
+      <div class="card-title" style="color:var(--purple)">B — Blockchain</div>
+      <div class="card-body">
+        <p style="margin-bottom:12px"><strong>Định nghĩa:</strong> Blockchain là cơ sở dữ liệu phân tán, lưu trữ thông tin theo các "khối" (block) liên kết nhau bằng mật mã thành một "chuỗi" (chain), được sao chép đồng thời trên hàng nghìn máy tính trên toàn thế giới. Dữ liệu đã ghi không thể xoá hay sửa — minh bạch và bất biến tuyệt đối.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0">
+          <div style="background:var(--purple-light);border-radius:10px;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--purple);margin-bottom:8px">5 Đặc điểm cốt lõi</div>
+            <div style="font-size:13px;color:#3c3489;line-height:1.85">
+              ① <strong>Phi tập trung</strong> — Không phụ thuộc vào bất kỳ máy chủ hay tổ chức trung tâm nào<br>
+              ② <strong>Bảo mật cao</strong> — Mã hoá mật mã học, thay đổi 1 block đòi hỏi tính lại toàn bộ chuỗi<br>
+              ③ <strong>Minh bạch</strong> — Mọi giao dịch đều công khai, ai cũng có thể kiểm tra<br>
+              ④ <strong>Bất biến</strong> — Dữ liệu ghi vào không thể xoá hoặc chỉnh sửa<br>
+              ⑤ <strong>Tự động hoá</strong> — Smart Contract thực thi tự động khi đủ điều kiện
+            </div>
+          </div>
+          <div style="background:var(--teal-light);border-radius:10px;padding:14px">
+            <div style="font-size:12px;font-weight:700;color:var(--teal);margin-bottom:8px">3 Khái niệm kỹ thuật quan trọng</div>
+            <div style="font-size:13px;color:#085041;line-height:1.85">
+              <strong>Cơ chế đồng thuận (Consensus):</strong> Cách các máy tính trong mạng đồng ý với nhau về trạng thái dữ liệu. Bitcoin dùng PoW (Proof of Work — khai thác), Ethereum dùng PoS (Proof of Stake — staking) từ 9/2022.<br><br>
+              <strong>Smart Contract:</strong> Hợp đồng dạng code tự động thực thi khi đủ điều kiện định trước — không cần bên thứ ba xác nhận.<br><br>
+              <strong>Gas Fee:</strong> Phí trả cho mạng lưới để xử lý giao dịch. Dao động theo mức độ sử dụng mạng. USDT trên Tron (TRC-20) có phí rất thấp (~$0.01–1).
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px">
+          <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:10px">7 Lĩnh vực ứng dụng thực tế</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"><i class="ti ti-building-bank" style="color:var(--teal);margin-right:6px"></i><strong>Tài chính & DeFi</strong><br><span style="font-size:12px">Chuyển tiền quốc tế, cho vay phi tập trung, thanh toán xuyên biên giới</span></div>
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"><i class="ti ti-truck" style="color:var(--purple);margin-right:6px"></i><strong>Chuỗi cung ứng</strong><br><span style="font-size:12px">Walmart truy xuất nguồn gốc thực phẩm trong 2.2 giây thay vì 7 ngày</span></div>
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"><i class="ti ti-file-certificate" style="color:var(--amber);margin-right:6px"></i><strong>Hợp đồng thông minh</strong><br><span style="font-size:12px">Bất động sản, bảo hiểm tự động, hợp đồng thương mại</span></div>
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"><i class="ti ti-heart" style="color:var(--red);margin-right:6px"></i><strong>Y tế</strong><br><span style="font-size:12px">Hồ sơ bệnh nhân bảo mật, truy xuất chuỗi dược phẩm chống hàng giả</span></div>
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"><i class="ti ti-photo" style="color:var(--purple);margin-right:6px"></i><strong>NFT & Tài sản số</strong><br><span style="font-size:12px">Xác thực quyền sở hữu tài sản kỹ thuật số, bản quyền sáng tạo</span></div>
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border)"><i class="ti ti-id-badge" style="color:var(--blue);margin-right:6px"></i><strong>Danh tính số</strong><br><span style="font-size:12px">Lưu trữ hộ chiếu, bằng lái, chứng chỉ trên blockchain — chống làm giả</span></div>
+            <div style="font-size:13px;color:var(--text-muted);padding:10px 12px;background:var(--bg);border-radius:8px;border:1px solid var(--border);grid-column:1/-1"><i class="ti ti-building" style="color:var(--teal);margin-right:6px"></i><strong>Chính phủ điện tử</strong><br><span style="font-size:12px">Estonia: 99% dữ liệu nhà nước trên blockchain. UAE đặt mục tiêu 50% giao dịch chính phủ qua blockchain vào 2026. Bầu cử điện tử minh bạch, không thể làm giả phiếu.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- C. THANH TOÁN -->
+    <div class="card">
+      <div class="card-title" style="color:var(--teal)">C — Thanh toán Crypto vs Truyền thống</div>
+      <div class="card-body">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="compare-col-title" style="color:var(--red)">Thanh toán truyền thống</div>
+            <div class="compare-item">Phí chuyển tiền quốc tế: 3–7% + phí cố định</div>
+            <div class="compare-item">Thời gian: 1–5 ngày làm việc qua SWIFT</div>
+            <div class="compare-item">Qua nhiều trung gian: NH gửi → SWIFT → NH nhận</div>
+            <div class="compare-item">Chỉ hoạt động giờ hành chính, nghỉ lễ</div>
+            <div class="compare-item">Giới hạn theo biên giới và quy định quốc gia</div>
+            <div class="compare-item">Tài khoản có thể bị hạn chế hoặc đóng băng</div>
+          </div>
+          <div class="compare-col highlight">
+            <div class="compare-col-title" style="color:var(--teal)">Thanh toán Crypto (PWC App)</div>
+            <div class="compare-item">Phí USDT (TRC-20): ~$0.01–1 bất kể số lượng</div>
+            <div class="compare-item">Thời gian: 10 giây – 5 phút tuỳ mạng lưới</div>
+            <div class="compare-item">Giao dịch P2P trực tiếp, không cần trung gian</div>
+            <div class="compare-item">Hoạt động 24/7/365, không nghỉ lễ, không nghỉ đêm</div>
+            <div class="compare-item">Không biên giới — gửi tới bất kỳ đâu trên thế giới</div>
+            <div class="compare-item">Tài sản do private key — không ai can thiệp được</div>
+          </div>
+        </div>
+        <div style="background:var(--teal-light);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:#085041;line-height:1.75">
+          <strong>Ví dụ thực tế:</strong> Chuyển $10,000 từ Việt Nam sang người thân ở nước ngoài — qua ngân hàng mất 3–5 ngày + phí $300–700. Qua PWC App bằng USDT (TRC-20): nhận trong 1–3 phút, phí dưới $1.
+        </div>
+      </div>
+    </div>
+
+    <!-- D. XU THẾ MỚI -->
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">D — Xu thế mới trong hệ sinh thái số</div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">
+          <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px"><i class="ti ti-device-mobile" style="color:var(--teal);margin-right:4px"></i>PWC Super App — PayWithCrypto</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.7">Ứng dụng tích hợp Fiat ↔ Crypto trong 1 nền tảng. Thanh toán tại POS, chuyển tiền toàn cầu, quản lý ví đa coin. Cầu nối giữa tài chính truyền thống và hệ sinh thái crypto.</div>
+          </div>
+          <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px"><i class="ti ti-building-bank" style="color:var(--purple);margin-right:4px"></i>CBDC — Tiền số Ngân hàng Trung ương</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.7">Phiên bản tiền số do chính phủ phát hành trên nền blockchain. Digital Yuan (Trung Quốc) đã triển khai, Digital Euro (EU) đang thử nghiệm. Việt Nam đang trong giai đoạn nghiên cứu khung pháp lý.</div>
+          </div>
+          <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px"><i class="ti ti-arrows-exchange" style="color:var(--amber);margin-right:4px"></i>DeFi — Tài chính Phi tập trung</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.7">Hệ thống tài chính vận hành hoàn toàn trên blockchain — vay, cho vay, giao dịch, kiếm lãi suất mà không cần ngân hàng hay tổ chức trung gian. Hoạt động thông qua Smart Contract tự động.</div>
+          </div>
+          <div style="padding:14px;background:var(--bg);border-radius:10px;border:1px solid var(--border)">
+            <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:6px"><i class="ti ti-world" style="color:var(--green);margin-right:4px"></i>Web3 — Internet thế hệ mới</div>
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.7">Web1 (chỉ đọc) → Web2 (đọc + viết, nền tảng kiểm soát dữ liệu) → Web3 (đọc + viết + sở hữu). Người dùng tự làm chủ dữ liệu cá nhân và tài sản số của mình.</div>
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--primary);margin-bottom:8px">Các Stablecoin phổ biến hiện nay:</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="tag tag-teal">USDT — Tether (phổ biến nhất toàn cầu)</span>
+          <span class="tag tag-purple">USDC — Circle (minh bạch về dự trữ)</span>
+          <span class="tag tag-amber">USD1 — World Liberty Financial (ra mắt 2025)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- E. CÁ NHÂN vs TEAM -->
+    <div class="card">
+      <div class="card-title" style="color:var(--green)">E — Học & tham gia: Cá nhân vs Team</div>
+      <div class="card-body">
+        <div class="compare-grid">
+          <div class="compare-col">
+            <div class="compare-col-title" style="color:var(--red)">Cá nhân — Tự mày mò</div>
+            <div class="compare-item">Thiếu nguồn thông tin chất lượng, dễ bị nhiễu loạn</div>
+            <div class="compare-item">Mất 1–2 năm mới hiểu được kiến thức cơ bản</div>
+            <div class="compare-item">Không có người hướng dẫn khi gặp vấn đề kỹ thuật</div>
+            <div class="compare-item">Bắt xu hướng chậm, thường biết sau thị trường</div>
+            <div class="compare-item">Dễ bỏ cuộc khi gặp khó khăn ban đầu</div>
+          </div>
+          <div class="compare-col highlight">
+            <div class="compare-col-title" style="color:var(--teal)">Team — Có hệ thống</div>
+            <div class="compare-item">Lộ trình học tập được xây dựng và kiểm chứng</div>
+            <div class="compare-item">1–3 tháng nắm được kiến thức nền với sự hỗ trợ</div>
+            <div class="compare-item">Có mentor và cộng đồng hỗ trợ kỹ thuật kịp thời</div>
+            <div class="compare-item">Thông tin xu hướng được chia sẻ nhanh trong nhóm</div>
+            <div class="compare-item">Cộng đồng giữ động lực và tinh thần học tập</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tốc độ tăng trưởng -->
+    <div class="card">
+      <div class="card-title">Tốc độ tăng trưởng — BTC nhanh nhất lịch sử</div>
+      <div class="card-body">
+        <p style="margin-bottom:12px;font-size:14px;color:var(--text-muted)">So sánh thời gian để đạt mốc vốn hoá <strong>$1,000 tỷ USD</strong> — minh chứng cho tốc độ lan rộng của công nghệ blockchain:</p>
+        <table>
+          <tr><th>Công ty / Tài sản</th><th>Thời gian đạt $1,000 tỷ</th><th>Giai đoạn</th></tr>
+          <tr><td>Apple</td><td>~42 năm</td><td>1976–2018</td></tr>
+          <tr><td>Microsoft</td><td>~44 năm</td><td>1975–2019</td></tr>
+          <tr><td>Amazon</td><td>~24 năm</td><td>1994–2018</td></tr>
+          <tr><td>Google</td><td>~20 năm</td><td>1998–2018</td></tr>
+          <tr><td>Facebook / Meta</td><td>~17 năm</td><td>2004–2021</td></tr>
+          <tr><td>Tesla</td><td>~18 năm</td><td>2003–2021</td></tr>
+          <tr><td style="font-weight:700;color:var(--teal)">Bitcoin (BTC)</td><td style="font-weight:700;color:var(--teal)">~12 năm ⚡</td><td style="font-weight:700;color:var(--teal)">2009–2021</td></tr>
+        </table>
+        <div style="background:var(--teal-light);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;color:#085041;line-height:1.75">
+          Apple và Microsoft mất hơn 40 năm với hàng triệu nhân viên, nhà máy và văn phòng toàn cầu. Bitcoin đạt cùng mốc đó chỉ trong 12 năm — không có CEO, không có trụ sở, không có nhân viên — chỉ với code nguồn mở và mạng lưới người dùng phi tập trung. Đây là minh chứng rõ ràng nhất cho sức mạnh của công nghệ blockchain.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Q&A -->
+  <section id="qanda">
+    <div class="section-label">Phần 2</div>
+    <div class="section-title">Bộ 15 câu hỏi Q&amp;A</div>
+
+    <!-- Q1 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">1</span>Thanh toán bằng Crypto có ưu điểm gì so với thanh toán truyền thống?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Thanh toán · Tài chính</div>
+        <p>Hệ thống tài chính truyền thống được xây dựng từ thế kỷ 20 — chưa được thiết kế cho thế giới kỹ thuật số. Crypto giải quyết đúng những điểm yếu cốt lõi đó.</p>
+        <svg viewBox="0 0 640 160" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="160" fill="#f7f5f0" rx="8"/>
+          <rect x="20" y="20" width="290" height="120" rx="8" fill="#fcebeb" stroke="#e24b4a" stroke-width="0.5"/>
+          <text x="165" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="#a32d2d">Truyền thống</text>
+          <text x="165" y="64" text-anchor="middle" font-size="11" fill="#791f1f">Phí: 2–5%</text>
+          <text x="165" y="82" text-anchor="middle" font-size="11" fill="#791f1f">Thời gian: 1–3 ngày quốc tế</text>
+          <text x="165" y="100" text-anchor="middle" font-size="11" fill="#791f1f">Giờ hoạt động: 8h–17h</text>
+          <text x="165" y="118" text-anchor="middle" font-size="11" fill="#791f1f">Trung gian: Ngân hàng, SWIFT</text>
+          <rect x="330" y="20" width="290" height="120" rx="8" fill="#e1f5ee" stroke="#1d9e75" stroke-width="0.5"/>
+          <text x="475" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="#0f6e56">Crypto (PWC App)</text>
+          <text x="475" y="64" text-anchor="middle" font-size="11" fill="#085041">Phí: &lt;0.5%</text>
+          <text x="475" y="82" text-anchor="middle" font-size="11" fill="#085041">Thời gian: vài giây – vài phút</text>
+          <text x="475" y="100" text-anchor="middle" font-size="11" fill="#085041">Hoạt động: 24/7 toàn cầu</text>
+          <text x="475" y="118" text-anchor="middle" font-size="11" fill="#085041">Trung gian: Không cần</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Ví dụ thực tế</div>
+          Anh Minh (Việt Nam) gửi $1,000 cho em gái học ở Mỹ. Qua ngân hàng: mất $35–50 phí + 2–3 ngày + phải ra chi nhánh trong giờ hành chính. Qua PWC App bằng USDT: mất $0.5 phí, nhận trong 5 phút, làm từ điện thoại lúc nửa đêm.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">2</span>Phân tích thanh toán truyền thống và thanh toán bằng PWC Super App?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">PWC App · So sánh</div>
+        <p>PWC Super App (PayWithCrypto) không đơn thuần là ví crypto — đây là hệ sinh thái tài chính tích hợp kết nối cả thế giới Fiat lẫn Crypto trong một nền tảng duy nhất.</p>
+        <div class="qa-grid2">
+          <div class="qa-col bad-col">
+            <div class="qa-col-title">Ngân hàng truyền thống</div>
+            <div class="qa-point">Mở tài khoản cần giấy tờ, xếp hàng</div>
+            <div class="qa-point">Chuyển quốc tế qua SWIFT: 3–5 ngày</div>
+            <div class="qa-point">Phí ẩn: phí chuyển đổi ngoại tệ 1–3%</div>
+            <div class="qa-point">Bị đóng băng tài khoản không báo trước</div>
+            <div class="qa-point">Không phục vụ người không có tài khoản NH</div>
+          </div>
+          <div class="qa-col good-col">
+            <div class="qa-col-title">PWC Super App</div>
+            <div class="qa-point">Mở ví trong 2 phút, chỉ cần điện thoại</div>
+            <div class="qa-point">Chuyển USDT toàn cầu: dưới 5 phút</div>
+            <div class="qa-point">Phí minh bạch, hiển thị trước khi giao dịch</div>
+            <div class="qa-point">Tài sản do người dùng tự kiểm soát</div>
+            <div class="qa-point">Phục vụ 1.4 tỷ người chưa có tài khoản NH</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">3</span>Vì sao Crypto có thể giao dịch 24/7 toàn cầu mà không cần ngân hàng?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Blockchain · Phi tập trung</div>
+        <p>Ngân hàng hoạt động như một công ty — có giờ làm việc, có ngày lễ, có thể bị tấn công, có thể phá sản. Blockchain hoạt động như Internet — không ai sở hữu, không ai tắt được.</p>
+        <svg viewBox="0 0 640 140" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="140" fill="#f7f5f0" rx="8"/>
+          <circle cx="100" cy="70" r="30" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="100" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Node</text>
+          <text x="100" y="80" text-anchor="middle" font-size="9" fill="#534ab7">Máy tính</text>
+          <circle cx="220" cy="35" r="30" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="220" y="31" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Node</text>
+          <text x="220" y="45" text-anchor="middle" font-size="9" fill="#534ab7">Máy tính</text>
+          <circle cx="340" cy="80" r="30" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="340" y="76" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Node</text>
+          <text x="340" y="90" text-anchor="middle" font-size="9" fill="#534ab7">Máy tính</text>
+          <circle cx="460" cy="35" r="30" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="460" y="31" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Node</text>
+          <text x="460" y="45" text-anchor="middle" font-size="9" fill="#534ab7">Máy tính</text>
+          <circle cx="570" cy="70" r="30" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="570" y="66" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Node</text>
+          <text x="570" y="80" text-anchor="middle" font-size="9" fill="#534ab7">Máy tính</text>
+          <line x1="130" y1="70" x2="190" y2="50" stroke="#7f77dd" stroke-width="1" stroke-dasharray="4,2"/>
+          <line x1="250" y1="45" x2="310" y2="68" stroke="#7f77dd" stroke-width="1" stroke-dasharray="4,2"/>
+          <line x1="370" y1="68" x2="430" y2="48" stroke="#7f77dd" stroke-width="1" stroke-dasharray="4,2"/>
+          <line x1="490" y1="48" x2="540" y2="62" stroke="#7f77dd" stroke-width="1" stroke-dasharray="4,2"/>
+          <line x1="130" y1="75" x2="310" y2="75" stroke="#7f77dd" stroke-width="1" stroke-dasharray="4,2"/>
+          <text x="320" y="128" text-anchor="middle" font-size="11" fill="#534ab7">Mạng lưới phi tập trung — không có trung tâm điều khiển</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Tại sao không thể tắt?</div>
+          Bitcoin có hơn 15,000 node hoạt động ở 100+ quốc gia. Để tắt Bitcoin, bạn phải tắt đồng thời hơn 51% số node này — điều gần như bất khả thi về mặt kỹ thuật và chính trị.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">4</span>PWC Super App (PayWithCrypto) có lợi thế gì?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">PWC App · Sản phẩm</div>
+        <p>PWC Super App giải quyết rào cản lớn nhất khi dùng Crypto trong thực tế: sự phức tạp. Người dùng không cần hiểu kỹ thuật — chỉ cần dùng như một ứng dụng ngân hàng thông thường.</p>
+        <div class="qa-feature-grid">
+          <div class="qa-feature"><i class="ti ti-arrows-exchange" style="font-size:20px;color:var(--teal)"></i><div><strong>Fiat ↔ Crypto</strong><br><span>Chuyển đổi tức thì trong app</span></div></div>
+          <div class="qa-feature"><i class="ti ti-credit-card" style="font-size:20px;color:var(--purple)"></i><div><strong>Thanh toán POS</strong><br><span>Dùng BTC/ETH/USDT tại cửa hàng</span></div></div>
+          <div class="qa-feature"><i class="ti ti-wallet" style="font-size:20px;color:var(--amber)"></i><div><strong>Ví đa coin</strong><br><span>Quản lý nhiều loại tài sản</span></div></div>
+          <div class="qa-feature"><i class="ti ti-send" style="font-size:20px;color:var(--teal)"></i><div><strong>Chuyển tiền toàn cầu</strong><br><span>Phí thấp, tốc độ cao</span></div></div>
+        </div>
+        <div class="qa-example">
+          <div class="qa-example-title">Ví dụ thực tế</div>
+          Chị Lan nhận lương bằng USDT qua PWC App. Chị giữ 50% dưới dạng USDT để ổn định, đầu tư 30% vào BTC/ETH, và dùng 20% để thanh toán tại các cửa hàng có máy POS hỗ trợ Crypto — tất cả trong một app.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">5</span>BTC, ETH, USDT là gì?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Kiến thức nền · Coin</div>
+        <p>Ba đồng coin này chiếm hơn 60% toàn bộ thị trường Crypto — mỗi loại có vai trò khác nhau, bổ sung cho nhau.</p>
+        <svg viewBox="0 0 640 170" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="170" fill="#f7f5f0" rx="8"/>
+          <rect x="20" y="20" width="185" height="130" rx="10" fill="#faeeda" stroke="#854f0b" stroke-width="0.5"/>
+          <text x="112" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#854f0b">₿ BTC</text>
+          <text x="112" y="66" text-anchor="middle" font-size="10" fill="#633806">"Vàng kỹ thuật số"</text>
+          <text x="112" y="84" text-anchor="middle" font-size="10" fill="#633806">Ra đời: 2009</text>
+          <text x="112" y="100" text-anchor="middle" font-size="10" fill="#633806">Tổng cung: 21 triệu</text>
+          <text x="112" y="116" text-anchor="middle" font-size="10" fill="#633806">Giá ATH: $126,000</text>
+          <text x="112" y="136" text-anchor="middle" font-size="9" fill="#854f0b">Dùng để: Lưu trữ giá trị</text>
+          <rect x="227" y="20" width="185" height="130" rx="10" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="320" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#534ab7">Ξ ETH</text>
+          <text x="320" y="66" text-anchor="middle" font-size="10" fill="#3c3489">Nền tảng ứng dụng</text>
+          <text x="320" y="84" text-anchor="middle" font-size="10" fill="#3c3489">Ra đời: 2015</text>
+          <text x="320" y="100" text-anchor="middle" font-size="10" fill="#3c3489">Smart Contract, DeFi</text>
+          <text x="320" y="116" text-anchor="middle" font-size="10" fill="#3c3489">Giá ATH: $4,950</text>
+          <text x="320" y="136" text-anchor="middle" font-size="9" fill="#534ab7">Dùng để: Chạy ứng dụng</text>
+          <rect x="434" y="20" width="185" height="130" rx="10" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5"/>
+          <text x="527" y="48" text-anchor="middle" font-size="18" font-weight="700" fill="#0f6e56">₮ USDT</text>
+          <text x="527" y="66" text-anchor="middle" font-size="10" fill="#085041">Tiền ổn định (Stablecoin)</text>
+          <text x="527" y="84" text-anchor="middle" font-size="10" fill="#085041">Ra đời: 2014</text>
+          <text x="527" y="100" text-anchor="middle" font-size="10" fill="#085041">Neo theo USD 1:1</text>
+          <text x="527" y="116" text-anchor="middle" font-size="10" fill="#085041">Không biến động giá</text>
+          <text x="527" y="136" text-anchor="middle" font-size="9" fill="#0f6e56">Dùng để: Giao dịch hàng ngày</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Chiến lược phối hợp 3 coin</div>
+          Nhà đầu tư thông minh thường giữ: BTC như "két sắt" dài hạn, ETH để tham gia hệ sinh thái DeFi/NFT, USDT để thanh toán và chờ thời điểm tốt mua thêm BTC/ETH khi giá giảm.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">6</span>Crypto currency là gì? Nó hoạt động như thế nào?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Kiến thức nền · Cơ bản</div>
+        <p>Crypto currency là tiền kỹ thuật số được bảo mật bằng mật mã học (cryptography), hoạt động trên mạng lưới blockchain phi tập trung — không có ngân hàng trung ương hay chính phủ nào kiểm soát.</p>
+        <svg viewBox="0 0 640 110" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="110" fill="#f7f5f0" rx="8"/>
+          <rect x="20" y="30" width="90" height="50" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="65" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#3c3489">Người A</text>
+          <text x="65" y="68" text-anchor="middle" font-size="10" fill="#534ab7">gửi 1 BTC</text>
+          <path d="M114 55 L170 55" stroke="#534ab7" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+          <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="#534ab7" stroke-width="1.5"/></marker></defs>
+          <rect x="172" y="20" width="110" height="70" rx="8" fill="#faeeda" stroke="#854f0b" stroke-width="0.5"/>
+          <text x="227" y="44" text-anchor="middle" font-size="10" font-weight="600" fill="#633806">Mạng lưới</text>
+          <text x="227" y="58" text-anchor="middle" font-size="9" fill="#854f0b">10,000+ node</text>
+          <text x="227" y="72" text-anchor="middle" font-size="9" fill="#854f0b">xác minh</text>
+          <path d="M284 55 L340 55" stroke="#534ab7" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+          <rect x="342" y="20" width="110" height="70" rx="8" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5"/>
+          <text x="397" y="44" text-anchor="middle" font-size="10" font-weight="600" fill="#085041">Ghi vào</text>
+          <text x="397" y="58" text-anchor="middle" font-size="9" fill="#0f6e56">Block mới</text>
+          <text x="397" y="72" text-anchor="middle" font-size="9" fill="#0f6e56">trên chain</text>
+          <path d="M454 55 L510 55" stroke="#534ab7" stroke-width="1.5" fill="none" marker-end="url(#arr2)"/>
+          <rect x="512" y="30" width="90" height="50" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <text x="557" y="52" text-anchor="middle" font-size="11" font-weight="600" fill="#3c3489">Người B</text>
+          <text x="557" y="68" text-anchor="middle" font-size="10" fill="#534ab7">nhận tiền</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">So sánh dễ hiểu</div>
+          Tiền ngân hàng = bạn gửi tiền cho ngân hàng giữ, ngân hàng ghi vào sổ của họ. Crypto = bạn tự giữ tiền, 10,000 máy tính trên thế giới cùng ghi nhận — không ai có thể xóa hay làm giả.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">7</span>Ưu điểm của tiền mã hoá?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Crypto · Lợi ích</div>
+        <p>6 ưu điểm cốt lõi mà tiền truyền thống không thể có được:</p>
+        <div class="qa-benefits">
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#eeedfe;color:#534ab7"><i class="ti ti-network"></i></span><div><strong>Phi tập trung</strong> — Không ai kiểm soát, không bị đóng băng tài khoản tùy tiện</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#fcebeb;color:#a32d2d"><i class="ti ti-shield-lock"></i></span><div><strong>Bảo mật tối thượng</strong> — Mật mã SHA-256, chưa từng bị hack thành công trên Bitcoin</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#e1f5ee;color:#0f6e56"><i class="ti ti-trending-up"></i></span><div><strong>Chống lạm phát</strong> — BTC chỉ có 21 triệu coin, không ai có thể in thêm như tiền giấy</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#faeeda;color:#854f0b"><i class="ti ti-eye"></i></span><div><strong>Minh bạch tuyệt đối</strong> — Mọi giao dịch đều công khai trên blockchain, ai cũng kiểm tra được</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#eaf3de;color:#3b6d11"><i class="ti ti-coin"></i></span><div><strong>Phí cực thấp</strong> — Chuyển $1 triệu bằng USDT chỉ tốn vài cent phí, ngân hàng tốn hàng nghìn đô</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#eeedfe;color:#534ab7"><i class="ti ti-globe"></i></span><div><strong>Không biên giới</strong> — Gửi tiền sang bất kỳ quốc gia nào trong vài phút, 24/7</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">8</span>Những đồng coin nào đang dẫn đầu thị trường?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Thị trường · Top coin</div>
+        <p>Thị trường Crypto có hơn 10,000 loại coin, nhưng 80% giá trị tập trung vào top 5. Người mới nên tập trung vào 3 coin có thanh khoản và uy tín nhất.</p>
+        <svg viewBox="0 0 640 130" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="130" fill="#f7f5f0" rx="8"/>
+          <rect x="20" y="70" width="180" height="45" rx="6" fill="#faeeda" stroke="#854f0b" stroke-width="0.5"/>
+          <rect x="20" y="20" width="180" height="50" rx="0" fill="#EF9F27" opacity="0.7"/>
+          <text x="110" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#412402">₿ BTC ~45%</text>
+          <text x="110" y="88" text-anchor="middle" font-size="11" fill="#633806">Bitcoin</text>
+          <text x="110" y="103" text-anchor="middle" font-size="10" fill="#854f0b">Vàng kỹ thuật số</text>
+          <rect x="215" y="80" width="130" height="35" rx="6" fill="#eeedfe" stroke="#534ab7" stroke-width="0.5"/>
+          <rect x="215" y="40" width="130" height="40" rx="0" fill="#7F77DD" opacity="0.7"/>
+          <text x="280" y="63" text-anchor="middle" font-size="12" font-weight="700" fill="#26215C">Ξ ETH ~18%</text>
+          <text x="280" y="95" text-anchor="middle" font-size="11" fill="#3c3489">Ethereum</text>
+          <text x="280" y="108" text-anchor="middle" font-size="10" fill="#534ab7">Smart Contract</text>
+          <rect x="360" y="85" width="110" height="30" rx="6" fill="#e1f5ee" stroke="#0f6e56" stroke-width="0.5"/>
+          <rect x="360" y="55" width="110" height="30" rx="0" fill="#1D9E75" opacity="0.7"/>
+          <text x="415" y="73" text-anchor="middle" font-size="11" font-weight="700" fill="#04342C">₮ USDT ~8%</text>
+          <text x="415" y="100" text-anchor="middle" font-size="10" fill="#085041">Tether Stablecoin</text>
+          <rect x="485" y="90" width="70" height="25" rx="6" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.5"/>
+          <rect x="485" y="65" width="70" height="25" rx="0" fill="#888780" opacity="0.7"/>
+          <text x="520" y="80" text-anchor="middle" font-size="10" font-weight="600" fill="#2c2c2a">BNB+SOL</text>
+          <text x="520" y="103" text-anchor="middle" font-size="10" fill="#5f5e5a">~10%</text>
+          <rect x="570" y="92" width="52" height="23" rx="6" fill="#f1efe8" stroke="#5f5e5a" stroke-width="0.5"/>
+          <rect x="570" y="72" width="52" height="20" rx="0" fill="#b4b2a9" opacity="0.7"/>
+          <text x="596" y="105" text-anchor="middle" font-size="9" fill="#444441">Others ~19%</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Lời khuyên chuyên gia</div>
+          Người mới nên bắt đầu với BTC và USDT. BTC để tích lũy dài hạn, USDT để học cách giao dịch mà không lo biến động giá. Khi đã hiểu rõ, mới xem xét đến ETH và các coin khác.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">9</span>Điều gì khiến Blockchain trở thành công nghệ đột phá của thời đại 4.0?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Blockchain · Công nghệ 4.0</div>
+        <p>Mỗi cuộc cách mạng công nghiệp giải quyết một vấn đề nền tảng của thời đại. Blockchain giải quyết vấn đề lớn nhất của kỷ nguyên số: <strong>niềm tin giữa những người không quen biết</strong>.</p>
+        <div class="qa-timeline">
+          <div class="qa-tl-item"><span class="tl-dot" style="background:#888780"></span><div><strong>Internet (1990s)</strong> — Giải quyết vấn đề truyền thông tin</div></div>
+          <div class="qa-tl-item"><span class="tl-dot" style="background:#378add"></span><div><strong>Mobile (2007)</strong> — Giải quyết vấn đề kết nối mọi lúc mọi nơi</div></div>
+          <div class="qa-tl-item"><span class="tl-dot" style="background:#EF9F27"></span><div><strong>Blockchain (2009)</strong> — Giải quyết vấn đề <em>tin tưởng mà không cần trung gian</em></div></div>
+          <div class="qa-tl-item"><span class="tl-dot" style="background:#7F77DD"></span><div><strong>AI + Blockchain (2024+)</strong> — Tự động hoá + minh bạch = nền kinh tế mới</div></div>
+        </div>
+        <div class="qa-example">
+          <div class="qa-example-title">Tại sao đây là đột phá?</div>
+          Trước Blockchain: bạn mua nhà phải qua công chứng, ngân hàng, môi giới — mất 2–3 tháng, phí 3–5%. Với Blockchain: smart contract tự động xác nhận giao dịch, chuyển quyền sở hữu trong vài phút, gần như không tốn phí trung gian.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">10</span>Blockchain là gì?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Blockchain · Định nghĩa</div>
+        <p>Blockchain là cơ sở dữ liệu phân tán, lưu trữ thông tin theo các "khối" (block) liên kết nhau bằng mật mã thành một "chuỗi" (chain). Dữ liệu đã ghi không thể xóa hay sửa — giống như viết bằng mực vĩnh cửu.</p>
+        <svg viewBox="0 0 640 100" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="100" fill="#f7f5f0" rx="8"/>
+          <rect x="20" y="25" width="120" height="55" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+          <text x="80" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Block #1</text>
+          <text x="80" y="60" text-anchor="middle" font-size="9" fill="#534ab7">Dữ liệu: GD A→B</text>
+          <text x="80" y="73" text-anchor="middle" font-size="8" fill="#7F77DD">Hash: 0x3f2a...</text>
+          <path d="M142 52 L178 52" stroke="#534ab7" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          <rect x="180" y="25" width="120" height="55" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+          <text x="240" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Block #2</text>
+          <text x="240" y="60" text-anchor="middle" font-size="9" fill="#534ab7">Dữ liệu: GD C→D</text>
+          <text x="240" y="73" text-anchor="middle" font-size="8" fill="#7F77DD">Hash: 0x9b1c...</text>
+          <path d="M302 52 L338 52" stroke="#534ab7" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          <rect x="340" y="25" width="120" height="55" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+          <text x="400" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Block #3</text>
+          <text x="400" y="60" text-anchor="middle" font-size="9" fill="#534ab7">Dữ liệu: GD E→F</text>
+          <text x="400" y="73" text-anchor="middle" font-size="8" fill="#7F77DD">Hash: 0x7d4e...</text>
+          <path d="M462 52 L498 52" stroke="#534ab7" stroke-width="2" fill="none" marker-end="url(#arr2)"/>
+          <rect x="500" y="25" width="120" height="55" rx="8" fill="#eeedfe" stroke="#534ab7" stroke-width="1"/>
+          <text x="560" y="45" text-anchor="middle" font-size="10" font-weight="600" fill="#3c3489">Block #N</text>
+          <text x="560" y="60" text-anchor="middle" font-size="9" fill="#534ab7">Dữ liệu: GD mới</text>
+          <text x="560" y="73" text-anchor="middle" font-size="8" fill="#7F77DD">Hash: 0x2c8f...</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Phép so sánh dễ nhớ</div>
+          Sổ kế toán ngân hàng = một cuốn sổ, một người giữ, có thể tẩy xóa. Blockchain = 10,000 bản sao của cuốn sổ đó, ở 10,000 máy tính khác nhau, mỗi trang được dán xi và liên kết với trang trước — không ai có thể sửa mà không bị phát hiện ngay.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q11 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">11</span>Ưu điểm của Blockchain?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Blockchain · Lợi ích</div>
+        <p>Blockchain không chỉ là nền tảng cho Crypto — đây là công nghệ hạ tầng có thể cách mạng hóa mọi ngành cần lưu trữ và xác minh dữ liệu.</p>
+        <div class="qa-benefits">
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#eeedfe;color:#534ab7"><i class="ti ti-building-bank"></i></span><div><strong>Phi tập trung</strong> — Dữ liệu không lưu ở một máy chủ duy nhất → không có điểm thất bại trung tâm</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#fcebeb;color:#a32d2d"><i class="ti ti-lock"></i></span><div><strong>Bảo mật cao</strong> — Thay đổi 1 block đòi hỏi phải tính lại toàn bộ chuỗi — cần năng lực tính toán khổng lồ</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#e1f5ee;color:#0f6e56"><i class="ti ti-eye"></i></span><div><strong>Minh bạch & truy xuất</strong> — Mọi thay đổi đều có dấu thời gian, ai thực hiện, lúc nào</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#faeeda;color:#854f0b"><i class="ti ti-file-certificate"></i></span><div><strong>Bất biến</strong> — Dữ liệu đã ghi = không thể xóa. Phù hợp với hợp đồng, chứng nhận, hồ sơ y tế</div></div>
+          <div class="qa-benefit"><span class="benefit-icon" style="background:#eaf3de;color:#3b6d11"><i class="ti ti-robot"></i></span><div><strong>Smart Contract</strong> — Tự động thực thi khi đủ điều kiện, không cần con người xác nhận</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q12 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">12</span>Ứng dụng của Blockchain?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Blockchain · Ứng dụng thực tế</div>
+        <p>Blockchain đã vượt xa phạm vi tiền tệ — đây là nền tảng hạ tầng cho nhiều ngành công nghiệp trong thập kỷ tới.</p>
+        <div class="qa-apps">
+          <div class="qa-app"><i class="ti ti-building-bank" style="color:var(--teal);font-size:18px"></i><div><strong>Tài chính & DeFi</strong><br>Vay/cho vay không cần ngân hàng, chuyển tiền quốc tế tức thì, lãi suất tự động qua smart contract</div></div>
+          <div class="qa-app"><i class="ti ti-truck" style="color:var(--purple);font-size:18px"></i><div><strong>Logistics</strong><br>Walmart dùng blockchain truy xuất nguồn gốc rau củ từ trang trại đến kệ hàng trong 2.2 giây thay vì 7 ngày như trước</div></div>
+          <div class="qa-app"><i class="ti ti-file-text" style="color:var(--amber);font-size:18px"></i><div><strong>Hợp đồng thông minh</strong><br>Bảo hiểm tự động bồi thường khi chuyến bay trễ, bất động sản chuyển quyền sở hữu tức thì</div></div>
+          <div class="qa-app"><i class="ti ti-heart" style="color:var(--red);font-size:18px"></i><div><strong>Y tế</strong><br>Hồ sơ bệnh nhân bảo mật, chia sẻ an toàn giữa các bệnh viện, theo dõi chuỗi dược phẩm chống hàng giả</div></div>
+          <div class="qa-app"><i class="ti ti-building" style="color:var(--teal);font-size:18px"></i><div><strong>Chính phủ điện tử</strong><br>Estonia đã lưu 99% dữ liệu nhà nước trên blockchain, bầu cử minh bạch không thể làm giả phiếu</div></div>
+          <div class="qa-app"><i class="ti ti-photo" style="color:var(--purple);font-size:18px"></i><div><strong>NFT & Sáng tạo số</strong><br>Nghệ sĩ bán tác phẩm trực tiếp, nhận royalty tự động mỗi lần tác phẩm được giao dịch lại</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q13 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">13</span>Vì sao các tập đoàn lớn và chính phủ đang quan tâm Blockchain?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Blockchain · Tập đoàn · Chính phủ</div>
+        <p>Khi những tổ chức lớn nhất thế giới đổ tiền và nhân lực vào một công nghệ — đó không còn là thử nghiệm, đó là xu hướng không thể đảo ngược.</p>
+        <div class="qa-grid2">
+          <div class="qa-col" style="border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div class="qa-col-title" style="color:var(--primary)">Tập đoàn đã triển khai</div>
+            <div class="qa-point"><strong>JPMorgan</strong> — JPM Coin cho thanh toán liên ngân hàng</div>
+            <div class="qa-point"><strong>Walmart</strong> — Truy xuất chuỗi thực phẩm (IBM Food Trust)</div>
+            <div class="qa-point"><strong>Maersk</strong> — Số hóa vận chuyển container toàn cầu</div>
+            <div class="qa-point"><strong>Microsoft Azure</strong> — Nền tảng Blockchain as a Service</div>
+          </div>
+          <div class="qa-col" style="border:1px solid var(--border);border-radius:10px;padding:16px">
+            <div class="qa-col-title" style="color:var(--primary)">Chính phủ tiên phong</div>
+            <div class="qa-point"><strong>Estonia</strong> — 99% dữ liệu nhà nước trên blockchain</div>
+            <div class="qa-point"><strong>UAE</strong> — 50% giao dịch chính phủ qua blockchain 2026</div>
+            <div class="qa-point"><strong>Trung Quốc</strong> — Digital Yuan (CBDC) đã triển khai</div>
+            <div class="qa-point"><strong>Việt Nam</strong> — Đang xây dựng khung pháp lý Crypto 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Q14 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">14</span>Thời gian các "gã khổng lồ" và BTC đạt vốn hoá 1.000 tỷ USD?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Bitcoin · Tăng trưởng · Lịch sử</div>
+        <p>Con số này không phải để khoe — mà để hiểu tốc độ lan truyền của một công nghệ thực sự thay đổi thế giới. BTC không chỉ là tài sản nhanh nhất đạt $1,000 tỷ — nó còn là tài sản phi vật lý đầu tiên làm được điều đó.</p>
+        <svg viewBox="0 0 640 160" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="160" fill="#f7f5f0" rx="8"/>
+          <text x="30" y="20" font-size="11" fill="#6b6b80">Số năm để đạt $1,000 tỷ vốn hoá</text>
+          <rect x="30" y="30" width="372" height="18" rx="3" fill="#d3d1c7"/>
+          <text x="408" y="43" font-size="10" fill="#6b6b80">Microsoft: 44 năm</text>
+          <rect x="30" y="55" width="356" height="18" rx="3" fill="#d3d1c7"/>
+          <text x="392" y="68" font-size="10" fill="#6b6b80">Apple: 42 năm</text>
+          <rect x="30" y="80" width="203" height="18" rx="3" fill="#b4b2a9"/>
+          <text x="239" y="93" font-size="10" fill="#6b6b80">Amazon: 24 năm</text>
+          <rect x="30" y="105" width="153" height="18" rx="3" fill="#888780"/>
+          <text x="189" y="118" font-size="10" fill="#6b6b80">Tesla: 18 năm</text>
+          <rect x="30" y="130" width="102" height="18" rx="3" fill="#EF9F27"/>
+          <text x="138" y="143" font-size="10" font-weight="600" fill="#633806">Bitcoin: 12 năm ⚡</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Ý nghĩa thực sự</div>
+          Apple mất 42 năm với hàng triệu nhân viên, nhà máy, văn phòng toàn cầu. Bitcoin đạt điều đó chỉ với code và internet — không có CEO, không có trụ sở, không có nhân viên. Đây là minh chứng cho sức mạnh của công nghệ phi tập trung.
+        </div>
+      </div>
+    </div>
+
+    <!-- Q15 -->
+    <div class="qa-item">
+      <div class="qa-q" onclick="toggle(this)">
+        <div style="display:flex;align-items:center;gap:12px"><span class="qnum">15</span>So sánh Team và Cá nhân?</div>
+        <span class="chevron">▼</span>
+      </div>
+      <div class="qa-a">
+        <div class="qa-tag">Team · Cá nhân · Chiến lược</div>
+        <p>Trong bất kỳ lĩnh vực nào, người thành công nhanh nhất không phải là người thông minh nhất — mà là người biết học từ người đi trước và có hệ thống hỗ trợ đúng.</p>
+        <svg viewBox="0 0 640 140" width="100%" style="margin:14px 0;border-radius:8px;overflow:hidden">
+          <rect width="640" height="140" fill="#f7f5f0" rx="8"/>
+          <text x="160" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#a32d2d">Cá nhân</text>
+          <text x="480" y="22" text-anchor="middle" font-size="12" font-weight="600" fill="#0f6e56">Team</text>
+          <line x1="320" y1="10" x2="320" y2="135" stroke="#e2dfd8" stroke-width="1"/>
+          <text x="160" y="45" text-anchor="middle" font-size="11" fill="#791f1f">Tự tìm hiểu → mất 1–2 năm</text>
+          <text x="480" y="45" text-anchor="middle" font-size="11" fill="#085041">Có lộ trình → 1–3 tháng nắm cơ bản</text>
+          <text x="160" y="68" text-anchor="middle" font-size="11" fill="#791f1f">Sai lầm tốn kém, không ai cứu</text>
+          <text x="480" y="68" text-anchor="middle" font-size="11" fill="#085041">Có mentor → sai được sửa ngay</text>
+          <text x="160" y="91" text-anchor="middle" font-size="11" fill="#791f1f">Bắt trend chậm, thường đi sau</text>
+          <text x="480" y="91" text-anchor="middle" font-size="11" fill="#085041">Thông tin nhanh, cơ hội sớm hơn</text>
+          <text x="160" y="114" text-anchor="middle" font-size="11" fill="#791f1f">Dễ bỏ cuộc khi thị trường xấu</text>
+          <text x="480" y="114" text-anchor="middle" font-size="11" fill="#085041">Cộng đồng giữ vững tâm lý</text>
+        </svg>
+        <div class="qa-example">
+          <div class="qa-example-title">Bằng chứng thực tế</div>
+          Warren Buffett học từ Benjamin Graham. Elon Musk xây team hàng nghìn kỹ sư. Không ai thành công một mình trong lĩnh vực phức tạp. Crypto cũng vậy — đây là trò chơi của thông tin và thời điểm, và team cho bạn cả hai.
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- LỘ TRÌNH -->
+  <section id="loTrinh">
+    <div class="section-label">Phần 3</div>
+    <div class="section-title">Lộ trình chia sẻ 4 giai đoạn</div>
+
+    <div class="phase">
+      <div class="phase-num gray">0</div>
+      <div class="phase-content">
+        <div class="phase-title">Chuẩn bị trước khi gặp</div>
+        <div class="phase-time">Trước buổi gặp</div>
+        <div class="phase-body">Hiểu đối tượng (nghề nghiệp, tính cách, mối quan tâm) · Chuẩn bị tâm lý tự tin, năng lượng tích cực · Nắm chắc 15 câu Q&A · Môi trường yên tĩnh, riêng tư, đủ 60 phút.</div>
+      </div>
+    </div>
+    <div class="phase-connector"></div>
+
+    <div class="phase">
+      <div class="phase-num teal">1</div>
+      <div class="phase-content">
+        <div class="phase-title">Mở đầu — Kết nối và đặt vấn đề</div>
+        <div class="phase-time">5–10 phút</div>
+        <div class="phase-body">Kết nối cảm xúc, hỏi về tình trạng thu nhập hiện tại · Đặt vấn đề xu thế kinh tế số 4.0 · Dùng con số gây ấn tượng (BTC đạt 1.000 tỷ USD chỉ 12 năm).</div>
+        <div class="script-box">"Mình muốn hỏi thật — thu nhập hiện tại của bạn có đang đủ để tự do không? Hay vẫn đang đổi thời gian lấy tiền mỗi ngày?"</div>
+      </div>
+    </div>
+    <div class="phase-connector"></div>
+
+    <div class="phase">
+      <div class="phase-num purple">2</div>
+      <div class="phase-content">
+        <div class="phase-title">Nội dung chính — Kiến thức theo thứ tự</div>
+        <div class="phase-time">20–30 phút</div>
+        <div class="phase-body">
+          <span class="tag tag-purple">Bước 1</span> Crypto là gì? (5 phút)<br>
+          <span class="tag tag-purple">Bước 2</span> Thanh toán Crypto vs Truyền thống (5 phút)<br>
+          <span class="tag tag-purple">Bước 3</span> Blockchain là gì? (7 phút)<br>
+          <span class="tag tag-purple">Bước 4</span> Ứng dụng thực tế (5 phút)<br>
+          <span class="tag tag-purple">Bước 5</span> PWC Super App (5 phút)
+        </div>
+        <div class="script-box">"Hãy tưởng tượng một cuốn sổ kế toán, nhưng thay vì một người giữ — có 10.000 người cùng giữ một bản sao. Ai muốn sửa số liệu phải thay đổi đồng thời 10.000 bản — điều đó gần như không thể. Đó chính là Blockchain."</div>
+      </div>
+    </div>
+    <div class="phase-connector"></div>
+
+    <div class="phase">
+      <div class="phase-num amber">3</div>
+      <div class="phase-content">
+        <div class="phase-title">Xử lý phản đối</div>
+        <div class="phase-time">5–10 phút</div>
+        <div class="phase-body">Chuẩn bị sẵn câu trả lời cho 3 phản đối phổ biến: "đa cấp/lừa đảo", "có rủi ro không", "không có thời gian". Không tranh luận — lắng nghe và giải thích bình tĩnh.</div>
+      </div>
+    </div>
+    <div class="phase-connector"></div>
+
+    <div class="phase">
+      <div class="phase-num green">4</div>
+      <div class="phase-content">
+        <div class="phase-title">Chốt và đề nghị hành động</div>
+        <div class="phase-time">5 phút</div>
+        <div class="phase-body">Tóm tắt 3 điểm cốt lõi · Đọc phản ứng người nghe · Đề xuất bước tiếp theo cụ thể: tham gia buổi học thử · Follow-up trong 24 giờ.</div>
+        <div class="script-box">"Mình không cần bạn quyết định gì ngay hôm nay. Chỉ một việc thôi — tham gia buổi học thử cùng mình, hoàn toàn miễn phí. Tuần này bạn rảnh tối nào?"</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHỐT -->
+  <section id="chot">
+    <div class="section-label">Phần 4</div>
+    <div class="section-title">Kỹ năng chốt — 5 bước</div>
+
+    <div class="card">
+      <div class="card-title">Bước 1 — Tóm tắt 3 điểm cốt lõi</div>
+      <div class="card-body">
+        <div class="script-box">"Mình muốn tóm lại 3 điều quan trọng nhất hôm nay. Thứ nhất — Blockchain và Crypto không phải trào lưu, đây là hạ tầng tài chính mới của thế giới. Thứ hai — những ai hiểu sớm và tham gia đúng thời điểm sẽ có lợi thế rất lớn. Thứ ba — đi một mình rất khó, nhưng đi cùng team đúng thì rút ngắn được nhiều năm."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Bước 2 — Đọc phản ứng người nghe</div>
+      <div class="card-body">
+        <table>
+          <tr><th>Trạng thái</th><th>Dấu hiệu</th><th>Hành động</th></tr>
+          <tr><td><span class="tag tag-green">Hứng thú</span></td><td>Hỏi nhiều, mắt sáng, gật đầu</td><td class="good">Chốt ngay buổi học thử</td></tr>
+          <tr><td><span class="tag tag-amber">Phân vân</span></td><td>Im lặng, hỏi về rủi ro</td><td>Cho thêm thời gian + tài liệu</td></tr>
+          <tr><td><span class="tag tag-red">Khép kín</span></td><td>Khoanh tay, từ chối thẳng</td><td class="bad">Không ép — giữ mối quan hệ</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Bước 3 — Câu chốt chuẩn</div>
+      <div class="card-body">
+        <span class="tag tag-green">Khi hứng thú</span>
+        <div class="script-box">"Mình không cần bạn quyết định gì ngay hôm nay. Chỉ một việc thôi — tham gia buổi học thử cùng mình, hoàn toàn miễn phí. Bạn tự cảm nhận, nếu không phù hợp không sao cả. Tuần này bạn rảnh tối nào?"</div>
+        <span class="tag tag-amber">Khi phân vân</span>
+        <div class="script-box">"Mình hiểu bạn cần thêm thời gian — hoàn toàn bình thường. Mình gửi bạn một tài liệu ngắn để đọc thêm. Cuối tuần mình nhắn lại nhé."</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Bước 4 — Follow-up trong 24 giờ</div>
+      <div class="card-body">
+        1. Nhắn cảm ơn trong vòng 1 giờ sau buổi gặp<br>
+        2. Gửi kèm 1 tài liệu ngắn hoặc clip dưới 5 phút<br>
+        3. Xác nhận ngày giờ buổi học thử cụ thể<br>
+        4. Nếu chưa trả lời: nhắn nhẹ sau 2–3 ngày, không quá 2 lần
+      </div>
+    </div>
+  </section>
+
+  <!-- XỬ LÝ PHẢN ĐỐI -->
+  <section id="objection">
+    <div class="section-label">Phần 5</div>
+    <div class="section-title">Xử lý phản đối</div>
+
+    <div class="objection">
+      <div class="obj-q">"Đây có phải đa cấp không?"</div>
+      <div class="obj-a">Đây là câu hỏi hoàn toàn hợp lý — mình hiểu tại sao bạn hỏi vậy. Đa cấp kiếm tiền từ việc mời người khác. Còn đây là kiếm tiền từ công nghệ thực — Blockchain đang được JPMorgan, Walmart, chính phủ nhiều nước ứng dụng. Bạn học để hiểu công nghệ, không phải mời người để lấy hoa hồng.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">"Có rủi ro gì không?"</div>
+      <div class="obj-a">Có — thị trường Crypto biến động. Nhưng rủi ro lớn nhất là không hiểu mà vẫn tham gia. Đó là lý do mình chia sẻ: học trước, làm sau. Người trong Team luôn có người dẫn dắt, không ai đi một mình.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">"Tôi không có tiền"</div>
+      <div class="obj-a">Không sao — bước đầu tiên là học, không phải đầu tư. Học thử miễn phí, mình đồng hành cùng bạn từng bước. Khi đã hiểu rõ rồi, bạn tự quyết định có muốn tham gia hay không.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">"Tôi không có thời gian / không biết công nghệ"</div>
+      <div class="obj-a">Bạn không cần biết lập trình. Giống như bạn dùng điện thoại mà không cần hiểu điện thoại hoạt động thế nào. Buổi học thử chỉ 60 phút — ít hơn một bộ phim. Team có người hỗ trợ từng bước.</div>
+    </div>
+
+    <div class="objection">
+      <div class="obj-q">"Để tôi nghĩ thêm"</div>
+      <div class="obj-a">Được, mình tôn trọng điều đó. Mình đặt lịch nhắn lại bạn vào [ngày cụ thể] nhé — bạn có thêm câu hỏi gì mình trả lời tiếp. Mình không làm phiền thêm nếu bạn đã quyết định.</div>
+    </div>
+  </section>
+
+</div>
+
+
+  <footer>
+    <strong>Digital Era</strong> — Tài liệu đào tạo nội bộ · Cập nhật tháng 5/2026
+  </footer>
+</div>
+
+<!-- ══════════ PAGE 2: TỔ CHỨC ══════════ -->
+<div class="page" id="page-org">
+
+  <div class="org-hero">
+    <div class="org-hero-inner">
+      <div class="hero-badge">Sơ đồ tổ chức</div>
+      <h2>Digital <span>Era</span></h2>
+      <p>Cấu trúc cấp bậc nội bộ — cập nhật tháng 5/2026</p>
+      <div class="org-hero-stats">
+        <div class="org-hero-stat"><strong>18</strong>Thành viên</div>
+        <div class="org-hero-stat"><strong>5</strong>Cấp bậc</div>
+        <div class="org-hero-stat"><strong>3</strong>Nhánh chính</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <span class="filter-label">Lọc cấp:</span>
+    <button class="filter-btn on" onclick="filterLevel('all',this)">Tất cả</button>
+    <button class="filter-btn" onclick="filterLevel(1,this)">Cấp 1</button>
+    <button class="filter-btn" onclick="filterLevel(2,this)">Cấp 2</button>
+    <button class="filter-btn" onclick="filterLevel(3,this)">Cấp 3</button>
+    <button class="filter-btn" onclick="filterLevel(4,this)">Cấp 4</button>
+    <button class="filter-btn" onclick="filterLevel(5,this)">Cấp 5</button>
+    <div class="view-toggle">
+      <button class="view-btn on" id="btn-tree" onclick="setOrgView('tree')" title="Sơ đồ cây"><i class="ti ti-sitemap"></i></button>
+      <button class="view-btn" id="btn-card" onclick="setOrgView('card')" title="Thẻ nhóm"><i class="ti ti-layout-grid"></i></button>
+    </div>
+  </div>
+
+  <div class="org-main">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num" style="color:var(--amber)">1</div><div class="stat-label">Founder</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--purple)">3</div><div class="stat-label">Director</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--teal)">5</div><div class="stat-label">Manager</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:#185fa5">4</div><div class="stat-label">Leader</div></div>
+      <div class="stat-card"><div class="stat-num" style="color:var(--green)">5</div><div class="stat-label">Member</div></div>
+    </div>
+    <div class="tree-view-wrap" id="tree-view"><ul class="tree tree-root" id="org-tree"></ul></div>
+    <div class="card-view-wrap" id="card-view"></div>
+  </div>
+
+  <div class="org-footer"><strong>Digital Era</strong> — Sơ đồ tổ chức nội bộ · Cập nhật tháng 5/2026</div>
+</div>
+
+<!-- ══════════ PAGE 3: QUY ĐỊNH ══════════ -->
+<div class="page" id="page-rules">
+
+  <div class="rules-hero">
+    <div class="rules-hero-inner">
+      <div class="hero-badge">Nội quy & Cam kết</div>
+      <h2>Nguyên tắc <span>6 Không</span></h2>
+      <p style="color:rgba(255,255,255,0.6);font-size:14px;margin-top:6px">Những nguyên tắc nền tảng mỗi thành viên Digital Era cần ghi nhớ và tuân thủ</p>
+      <div class="rules-motto">
+        "Kỷ luật không phải là sự ràng buộc — đó là nền tảng để mỗi thành viên phát triển bền vững và giữ vững sự tin tưởng lẫn nhau trong Team."
+        <cite>— Nguyên tắc cốt lõi của Digital Era</cite>
+      </div>
+    </div>
+  </div>
+
+  <div class="rules-main">
+
+    <!-- 6 NGUYÊN TẮC -->
+    <div class="rule-group">
+      <div class="rule-group-header">
+        <div class="rule-group-icon" style="background:var(--red-light);color:var(--red)"><i class="ti ti-ban"></i></div>
+        <div>
+          <div class="rule-group-title">6 Nguyên tắc KHÔNG</div>
+          <div class="rule-group-desc">Áp dụng cho tất cả thành viên ở mọi cấp bậc — không có ngoại lệ</div>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-num" style="background:var(--red-light);color:var(--red)">01</div>
+        <div class="rule-body">
+          <div class="rule-title">Không xin số điện thoại tuyến bạn</div>
+          <div class="rule-desc">Ranh giới giữa các tuyến cần được tôn trọng tuyệt đối. Việc tự ý xin thông tin liên lạc của thành viên thuộc tuyến khác có thể gây hiểu lầm, mất lòng tin và ảnh hưởng đến mối quan hệ trong toàn hệ thống.</div>
+          <span class="rule-emphasis">"Tôn trọng ranh giới — tôn trọng hệ thống."</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-num" style="background:var(--red-light);color:var(--red)">02</div>
+        <div class="rule-body">
+          <div class="rule-title">Không cho tuyến bạn xin số điện thoại và mượn điện thoại</div>
+          <div class="rule-desc">Bảo vệ thông tin cá nhân và thiết bị là trách nhiệm của mỗi thành viên. Không tạo điều kiện cho hành vi vi phạm nguyên tắc 01 — dù được yêu cầu với bất kỳ lý do nào.</div>
+          <span class="rule-emphasis">"Không tiếp tay — cũng là một nguyên tắc."</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-num" style="background:var(--red-light);color:var(--red)">03</div>
+        <div class="rule-body">
+          <div class="rule-title">Không vay tiền tuyến trên, tuyến dưới, tuyến bạn</div>
+          <div class="rule-desc">Quan hệ tài chính cá nhân và quan hệ trong Team phải được tách biệt hoàn toàn. Việc vay tiền — dù nhỏ — có thể tạo ra áp lực, mâu thuẫn và phá vỡ sự tin tưởng trong toàn hệ thống.</div>
+          <span class="rule-emphasis">"Giữ tài chính cá nhân tách khỏi Team — giữ Team trong sạch."</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-num" style="background:var(--red-light);color:var(--red)">04</div>
+        <div class="rule-body">
+          <div class="rule-title">Không tiêu cực và chỉ trích tiêu cực</div>
+          <div class="rule-desc">Năng lượng tiêu cực lan rộng nhanh hơn năng lượng tích cực. Góp ý phải hướng đến xây dựng và giải pháp — không chỉ trích, không phán xét cá nhân. Mọi vấn đề cần được giải quyết bình tĩnh và đúng kênh.</div>
+          <span class="rule-emphasis">"Bình tĩnh là sức mạnh — tiêu cực là rào cản."</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-num" style="background:var(--red-light);color:var(--red)">05</div>
+        <div class="rule-body">
+          <div class="rule-title">Không được tự cao, cái tôi cao</div>
+          <div class="rule-desc">Thành tích và kinh nghiệm là điều đáng trân trọng — nhưng thái độ tự cao, coi thường người khác sẽ phá vỡ sự gắn kết của Team. Khiêm tốn và cầu tiến mới là phẩm chất của người thực sự mạnh.</div>
+          <span class="rule-emphasis">"Người thực sự giỏi không cần chứng minh — hành động tự nói lên tất cả."</span>
+        </div>
+      </div>
+
+      <div class="rule-card">
+        <div class="rule-num" style="background:var(--red-light);color:var(--red)">06</div>
+        <div class="rule-body">
+          <div class="rule-title">Không yêu đương trong công ty</div>
+          <div class="rule-desc">Mối quan hệ tình cảm cá nhân trong môi trường Team có thể dẫn đến thiên vị, mâu thuẫn và ảnh hưởng tiêu cực đến toàn nhóm. Giữ môi trường chuyên nghiệp để mọi người đều cảm thấy công bằng và thoải mái.</div>
+          <span class="rule-emphasis">"Chuyên nghiệp là nền tảng — tình cảm là việc riêng tư."</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CAM KẾT -->
+    <div class="rules-pledge">
+      <div class="rules-pledge-title"><i class="ti ti-writing" style="margin-right:6px"></i>Cam kết thành viên</div>
+      <div class="rules-pledge-text">
+        Khi tham gia Digital Era, tôi cam kết hiểu rõ, ghi nhớ và thực hiện đúng <strong style="color:var(--accent)">6 Nguyên tắc KHÔNG</strong> — không phải vì bắt buộc, mà vì tôi hiểu rằng kỷ luật tập thể là nền tảng để mỗi cá nhân và cả Team cùng phát triển bền vững.
+      </div>
+      <div class="rules-pledge-sig">— Ký kết bằng hành động, không chỉ bằng lời nói —</div>
+    </div>
+
+  </div>
+
+  <div class="rules-footer"><strong>Digital Era</strong> — Nguyên tắc 6 Không · Cập nhật tháng 5/2026</div>
+</div>
+
+<!-- ══════════ PAGE 4: TỪ VIẾT TẮT ══════════ -->
+<div class="page" id="page-glossary">
+
+  <div class="glossary-hero">
+    <div class="glossary-hero-inner">
+      <div class="hero-badge">Thuật ngữ & Từ viết tắt</div>
+      <h2>Từ điển <span>Digital Era</span></h2>
+      <p>Tra cứu nhanh tất cả từ viết tắt và thuật ngữ chuyên ngành trong tài liệu</p>
+    </div>
+  </div>
+
+  <!-- SEARCH + FILTER -->
+  <div class="glossary-search-wrap">
+    <div class="glossary-search-inner">
+      <input class="glossary-search" id="gl-search" type="text" placeholder="Tìm từ viết tắt... (vd: BTC, DeFi, P2P)">
+      <span class="glossary-count" id="gl-count"></span>
+    </div>
+    <div class="glossary-filters">
+      <button class="glossary-chip on" onclick="filterGl('all',this)">Tất cả</button>
+      <button class="glossary-chip" onclick="filterGl('crypto',this)">Crypto & Coin</button>
+      <button class="glossary-chip" onclick="filterGl('blockchain',this)">Blockchain</button>
+      <button class="glossary-chip" onclick="filterGl('finance',this)">Tài chính</button>
+      <button class="glossary-chip" onclick="filterGl('tech',this)">Công nghệ</button>
+      <button class="glossary-chip" onclick="filterGl('app',this)">Ứng dụng</button>
+    </div>
+  </div>
+
+  <div class="glossary-main" id="gl-main">
+
+    <!-- CRYPTO & COIN -->
+    <div class="gl-group" data-group="crypto">
+      <div class="gl-group-title">
+        <span class="gl-group-dot" style="background:var(--amber)"></span>
+        Crypto & Coin
+      </div>
+
+      <div class="gl-card" data-cat="crypto" data-keys="btc bitcoin">
+        <div class="gl-abbr">BTC</div>
+        <div class="gl-body">
+          <div class="gl-full">Bitcoin</div>
+          <div class="gl-desc">Đồng tiền mã hoá đầu tiên và lớn nhất thế giới, ra đời năm 2009 bởi Satoshi Nakamoto. Tổng cung cố định 21 triệu coin — được ví như "vàng kỹ thuật số".</div>
+          <span class="gl-tag" style="background:var(--amber-light);color:var(--amber)">Crypto</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="crypto" data-keys="eth ethereum">
+        <div class="gl-abbr">ETH</div>
+        <div class="gl-body">
+          <div class="gl-full">Ethereum</div>
+          <div class="gl-desc">Nền tảng blockchain thứ 2 lớn nhất, ra đời năm 2015 bởi Vitalik Buterin. Hỗ trợ Smart Contract, DeFi và NFT. Dùng cơ chế đồng thuận PoS từ năm 2022.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Crypto</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="crypto" data-keys="usdt tether stablecoin">
+        <div class="gl-abbr">USDT</div>
+        <div class="gl-body">
+          <div class="gl-full">Tether USD</div>
+          <div class="gl-desc">Stablecoin phổ biến nhất, neo theo đồng đô la Mỹ (USD) theo tỉ lệ 1:1. Ra đời năm 2014, dùng để giao dịch hàng ngày và tránh biến động giá crypto.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Stablecoin</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="crypto" data-keys="usdc circle stablecoin">
+        <div class="gl-abbr">USDC</div>
+        <div class="gl-body">
+          <div class="gl-full">USD Coin</div>
+          <div class="gl-desc">Stablecoin do Circle phát hành, neo theo USD 1:1. Được đánh giá minh bạch hơn USDT về dự trữ, được kiểm toán định kỳ bởi bên thứ ba.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Stablecoin</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="crypto" data-keys="ath all time high giá cao nhất">
+        <div class="gl-abbr">ATH</div>
+        <div class="gl-body">
+          <div class="gl-full">All-Time High</div>
+          <div class="gl-desc">Mức giá cao nhất từ trước đến nay của một tài sản. Ví dụ: ATH của BTC là $126,000 (10/2025), ATH của ETH là $4,950 (8/2025).</div>
+          <span class="gl-tag" style="background:var(--amber-light);color:var(--amber)">Thị trường</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="crypto" data-keys="nft non fungible token tài sản số">
+        <div class="gl-abbr">NFT</div>
+        <div class="gl-body">
+          <div class="gl-full">Non-Fungible Token</div>
+          <div class="gl-desc">Token không thể thay thế — đại diện cho quyền sở hữu một tài sản số duy nhất (ảnh, âm nhạc, video...) được xác thực trên blockchain. Mỗi NFT là độc nhất, không thể nhân bản.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Tài sản số</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOCKCHAIN -->
+    <div class="gl-group" data-group="blockchain">
+      <div class="gl-group-title">
+        <span class="gl-group-dot" style="background:var(--purple)"></span>
+        Blockchain & Kỹ thuật
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="pow proof of work khai thác mining">
+        <div class="gl-abbr">PoW</div>
+        <div class="gl-body">
+          <div class="gl-full">Proof of Work</div>
+          <div class="gl-desc">Cơ chế đồng thuận yêu cầu máy tính phải giải bài toán tính toán phức tạp để xác nhận giao dịch (đào coin). Bitcoin dùng PoW. Tốn nhiều điện năng nhưng bảo mật cao.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="pos proof of stake staking ethereum">
+        <div class="gl-abbr">PoS</div>
+        <div class="gl-body">
+          <div class="gl-full">Proof of Stake</div>
+          <div class="gl-desc">Cơ chế đồng thuận thay thế PoW — validator được chọn dựa trên lượng coin họ "đặt cọc" (stake). Ethereum chuyển sang PoS từ tháng 9/2022, tiết kiệm điện hơn ~99.9% so với PoW.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="p2p peer to peer ngang hàng trực tiếp">
+        <div class="gl-abbr">P2P</div>
+        <div class="gl-body">
+          <div class="gl-full">Peer-to-Peer</div>
+          <div class="gl-desc">Giao dịch trực tiếp giữa hai người mà không cần bên trung gian (ngân hàng, sàn giao dịch...). Đây là nguyên lý cốt lõi của Bitcoin và hầu hết mạng lưới crypto.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="eip ethereum improvement proposal đốt coin burn">
+        <div class="gl-abbr">EIP-1559</div>
+        <div class="gl-body">
+          <div class="gl-full">Ethereum Improvement Proposal 1559</div>
+          <div class="gl-desc">Bản cập nhật Ethereum từ tháng 8/2021 — thay đổi cơ chế phí giao dịch, trong đó một phần phí được đốt đi vĩnh viễn thay vì trả cho miner, tạo áp lực giảm phát cho ETH.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="gas fee phí giao dịch mạng lưới">
+        <div class="gl-abbr">Gas Fee</div>
+        <div class="gl-body">
+          <div class="gl-full">Phí giao dịch mạng lưới</div>
+          <div class="gl-desc">Khoản phí trả cho mạng lưới blockchain để xử lý và xác nhận giao dịch. Gas fee dao động theo mức độ tắc nghẽn mạng — USDT trên Tron (TRC-20) có gas fee rất thấp (~$0.01–1).</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="erc20 ethereum token mạng">
+        <div class="gl-abbr">ERC-20</div>
+        <div class="gl-body">
+          <div class="gl-full">Ethereum Request for Comment 20</div>
+          <div class="gl-desc">Chuẩn token phổ biến nhất trên mạng Ethereum. USDT, USDC và hàng nghìn token khác đều dùng chuẩn ERC-20. Gas fee cao hơn TRC-20 nhưng bảo mật và phổ biến hơn.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="blockchain" data-keys="trc20 tron token mạng phí thấp">
+        <div class="gl-abbr">TRC-20</div>
+        <div class="gl-body">
+          <div class="gl-full">Tron Request for Comment 20</div>
+          <div class="gl-desc">Chuẩn token trên mạng Tron — được dùng phổ biến để chuyển USDT nhờ phí giao dịch cực thấp (~$0.01–1) và tốc độ nhanh. Thường được ưu tiên cho giao dịch hàng ngày.</div>
+          <span class="gl-tag" style="background:var(--purple-light);color:var(--purple)">Blockchain</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TÀI CHÍNH -->
+    <div class="gl-group" data-group="finance">
+      <div class="gl-group-title">
+        <span class="gl-group-dot" style="background:var(--teal)"></span>
+        Tài chính & Thị trường
+      </div>
+
+      <div class="gl-card" data-cat="finance" data-keys="defi decentralized finance tài chính phi tập trung">
+        <div class="gl-abbr">DeFi</div>
+        <div class="gl-body">
+          <div class="gl-full">Decentralized Finance</div>
+          <div class="gl-desc">Tài chính phi tập trung — hệ thống tài chính vận hành hoàn toàn trên blockchain thông qua Smart Contract, không cần ngân hàng hay tổ chức trung gian. Bao gồm vay, cho vay, giao dịch và kiếm lãi.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Tài chính</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="finance" data-keys="cbdc central bank digital currency tiền số ngân hàng trung ương">
+        <div class="gl-abbr">CBDC</div>
+        <div class="gl-body">
+          <div class="gl-full">Central Bank Digital Currency</div>
+          <div class="gl-desc">Tiền kỹ thuật số do Ngân hàng Trung ương phát hành trên nền blockchain. Khác với crypto (phi tập trung), CBDC do nhà nước kiểm soát. Trung Quốc đã triển khai Digital Yuan, EU đang thử nghiệm Digital Euro.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Tài chính</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="finance" data-keys="swift society worldwide interbank financial telecommunication chuyển tiền quốc tế">
+        <div class="gl-abbr">SWIFT</div>
+        <div class="gl-body">
+          <div class="gl-full">Society for Worldwide Interbank Financial Telecommunication</div>
+          <div class="gl-desc">Mạng lưới nhắn tin tài chính quốc tế kết nối hơn 11,000 tổ chức tài chính tại 200+ quốc gia. Chuyển tiền quốc tế qua SWIFT thường mất 1–5 ngày và phí 3–7%.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Tài chính</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="finance" data-keys="fiat tiền pháp định tiền giấy usd vnd">
+        <div class="gl-abbr">Fiat</div>
+        <div class="gl-body">
+          <div class="gl-full">Tiền pháp định (Fiat Currency)</div>
+          <div class="gl-desc">Tiền truyền thống do chính phủ phát hành và bảo đảm — như USD, VND, EUR. Khác với crypto, fiat không có tổng cung cố định và chính phủ có thể in thêm bất cứ lúc nào.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Tài chính</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="finance" data-keys="tvl total value locked tổng tài sản khoá defi">
+        <div class="gl-abbr">TVL</div>
+        <div class="gl-body">
+          <div class="gl-full">Total Value Locked</div>
+          <div class="gl-desc">Tổng giá trị tài sản đang được khoá trong các giao thức DeFi. Đây là chỉ số quan trọng để đánh giá quy mô và sức khoẻ của hệ sinh thái DeFi.</div>
+          <span class="gl-tag" style="background:var(--teal-light);color:var(--teal)">Tài chính</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CÔNG NGHỆ -->
+    <div class="gl-group" data-group="tech">
+      <div class="gl-group-title">
+        <span class="gl-group-dot" style="background:var(--blue)"></span>
+        Công nghệ & Internet
+      </div>
+
+      <div class="gl-card" data-cat="tech" data-keys="web3 internet thế hệ mới sở hữu dữ liệu">
+        <div class="gl-abbr">Web3</div>
+        <div class="gl-body">
+          <div class="gl-full">Web thế hệ thứ 3</div>
+          <div class="gl-desc">Giai đoạn tiếp theo của Internet: Web1 (chỉ đọc) → Web2 (đọc + viết, nền tảng sở hữu dữ liệu) → Web3 (đọc + viết + sở hữu). Người dùng tự làm chủ dữ liệu và tài sản số thông qua blockchain.</div>
+          <span class="gl-tag" style="background:#e6f1fb;color:var(--blue)">Công nghệ</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="tech" data-keys="dyor do your own research tự nghiên cứu">
+        <div class="gl-abbr">DYOR</div>
+        <div class="gl-body">
+          <div class="gl-full">Do Your Own Research</div>
+          <div class="gl-desc">Nguyên tắc "Tự mình nghiên cứu" — khuyến khích mọi người tự tìm hiểu và xác minh thông tin trước khi đưa ra bất kỳ quyết định nào, thay vì hoàn toàn tin vào lời người khác.</div>
+          <span class="gl-tag" style="background:#e6f1fb;color:var(--blue)">Nguyên tắc</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="tech" data-keys="pos point of sale máy thanh toán cửa hàng">
+        <div class="gl-abbr">POS</div>
+        <div class="gl-body">
+          <div class="gl-full">Point of Sale</div>
+          <div class="gl-desc">Máy/thiết bị thanh toán tại điểm bán hàng. Máy POS hỗ trợ crypto cho phép khách hàng thanh toán bằng BTC, ETH hoặc USDT trực tiếp tại cửa hàng thay vì tiền mặt hay thẻ ngân hàng.</div>
+          <span class="gl-tag" style="background:#e6f1fb;color:var(--blue)">Công nghệ</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="tech" data-keys="sha256 thuật toán mã hoá bitcoin bảo mật">
+        <div class="gl-abbr">SHA-256</div>
+        <div class="gl-body">
+          <div class="gl-full">Secure Hash Algorithm 256-bit</div>
+          <div class="gl-desc">Thuật toán mã hoá mật mã học được Bitcoin sử dụng. Tạo ra "dấu vân tay" 256-bit duy nhất cho mỗi khối dữ liệu — nền tảng bảo mật của toàn bộ mạng lưới Bitcoin.</div>
+          <span class="gl-tag" style="background:#e6f1fb;color:var(--blue)">Bảo mật</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ỨNG DỤNG -->
+    <div class="gl-group" data-group="app">
+      <div class="gl-group-title">
+        <span class="gl-group-dot" style="background:var(--green)"></span>
+        Ứng dụng & Sản phẩm
+      </div>
+
+      <div class="gl-card" data-cat="app" data-keys="pwc payWithCrypto super app ứng dụng">
+        <div class="gl-abbr">PWC</div>
+        <div class="gl-body">
+          <div class="gl-full">PayWithCrypto Super App</div>
+          <div class="gl-desc">Ứng dụng tích hợp tất cả trong một: ví crypto, chuyển tiền quốc tế, thanh toán POS, chuyển đổi Fiat ↔ Crypto. Cầu nối giữa tài chính truyền thống và hệ sinh thái crypto.</div>
+          <span class="gl-tag" style="background:var(--green-light);color:var(--green)">Ứng dụng</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="app" data-keys="sđt số điện thoại">
+        <div class="gl-abbr">SĐT</div>
+        <div class="gl-body">
+          <div class="gl-full">Số Điện Thoại</div>
+          <div class="gl-desc">Viết tắt thông dụng trong tiếng Việt. Trong nguyên tắc của Digital Era: "Không xin SĐT tuyến bạn" — tức là không tự ý xin số điện thoại của thành viên thuộc tuyến khác.</div>
+          <span class="gl-tag" style="background:var(--green-light);color:var(--green)">Nội bộ</span>
+        </div>
+      </div>
+
+      <div class="gl-card" data-cat="app" data-keys="smart contract hợp đồng thông minh tự động">
+        <div class="gl-abbr">Smart Contract</div>
+        <div class="gl-body">
+          <div class="gl-full">Hợp đồng thông minh</div>
+          <div class="gl-desc">Đoạn code tự động thực thi các điều khoản hợp đồng khi đủ điều kiện định trước — không cần bên thứ ba (luật sư, công chứng, ngân hàng) xác nhận. Chạy trên blockchain, không thể thay đổi sau khi triển khai.</div>
+          <span class="gl-tag" style="background:var(--green-light);color:var(--green)">Blockchain</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gl-empty" id="gl-empty">
+      <i class="ti ti-search-off"></i>
+      Không tìm thấy từ viết tắt nào phù hợp
+    </div>
+
+  </div>
+
+  <div class="glossary-footer"><strong>Digital Era</strong> — Từ điển thuật ngữ · Cập nhật tháng 5/2026</div>
+</div>
+
+<script>
+/* ── HOME HELPERS ── */
+function goDoc(section) {
+  const docBtn = document.querySelector('[onclick="showPage(\'doc\', this)"]');
+  showPage('doc', docBtn);
+  if (section) {
+    setTimeout(() => {
+      const t = document.getElementById(section);
+      if (t) window.scrollTo({ top: t.offsetTop - 100, behavior: 'smooth' });
+    }, 100);
+  }
+}
+function goRules() {
+  const btn = document.querySelector('[onclick="showPage(\'rules\', this)"]');
+  showPage('rules', btn);
+}
+function goGlossary() {
+  const btn = document.querySelector('[onclick="showPage(\'glossary\', this)"]');
+  showPage('glossary', btn);
+}
+
+/* ── PARTICLES ── */
+function initParticles() {
+  const container = document.getElementById('particles');
+  if (!container) return;
+  const colors = ['#e8a020','#534ab7','#0f6e56','#2d6a9f','#ffffff'];
+  for (let i = 0; i < 18; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 60 + 10;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*18+10}s;
+      animation-delay:-${Math.random()*20}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+/* ── COUNTER ANIMATION ── */
+function animateCount(el, target, suffix='') {
+  let start = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    start = Math.min(start + step, target);
+    el.innerHTML = start + suffix + (el.querySelector('span') ? '<span>' + (el.dataset.suffix||'+') + '</span>' : '');
+    if (start >= target) clearInterval(timer);
+  }, 30);
+}
+function initCounters() {
+  const map = {
+    'count-terms': [24, '+'],
+    'count-qa':    [15, '+'],
+    'count-rules': [6, ''],
+    'count-pages': [4, ''],
+  };
+  Object.entries(map).forEach(([id, [val, suf]]) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.dataset.suffix = suf;
+    let started = false;
+    const obs = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting && !started) {
+        started = true;
+        let n = 0;
+        const step = Math.ceil(val / 40);
+        const timer = setInterval(() => {
+          n = Math.min(n + step, val);
+          el.innerHTML = n + (suf ? `<span>${suf}</span>` : '');
+          if (n >= val) clearInterval(timer);
+        }, 30);
+      }
+    });
+    obs.observe(el);
+  });
+}
+
+/* ── SCROLL REVEAL ── */
+function initReveal() {
+  const items = document.querySelectorAll('.rm-step, .feat-card');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  items.forEach(el => obs.observe(el));
+}
+
+/* ── INIT HOME ── */
+initParticles();
+initCounters();
+initReveal();
+
+/* ── PAGE SWITCH ── */
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.global-tab').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Ẩn toc khi chuyển page
+  const toc = document.getElementById('doc-toc');
+  if (id !== 'doc') toc.classList.remove('toc-visible');
+}
+
+/* ── DOC SUB-NAV ── */
+function toggle(el) {
+  el.closest('.qa-item').classList.toggle('open');
+}
+const docSections = document.querySelectorAll('#page-doc section[id]');
+const tocLinks = document.querySelectorAll('.toc-links a');
+const toc = document.getElementById('doc-toc');
+
+function updateDocNav() {
+  if (!document.getElementById('page-doc').classList.contains('active')) return;
+  // Hiện toc khi scroll qua hero (~200px)
+  const heroH = document.querySelector('#page-doc .hero')?.offsetHeight || 200;
+  if (window.scrollY > heroH - 48) {
+    toc.classList.add('toc-visible');
+  } else {
+    toc.classList.remove('toc-visible');
+  }
+  // Active link
+  let current = '';
+  docSections.forEach(s => { if (window.scrollY >= s.offsetTop - 110) current = s.id; });
+  tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + current));
+}
+window.addEventListener('scroll', updateDocNav, { passive: true });
+tocLinks.forEach(a => a.addEventListener('click', e => {
+  e.preventDefault();
+  const t = document.querySelector(a.getAttribute('href'));
+  if (t) window.scrollTo({ top: t.offsetTop - 100, behavior: 'smooth' });
+}));
+
+/* ── ORG CHART ── */
+const ORG = {
+  id:1,name:"Nguyễn Văn An",role:"Founder & CEO",level:1,initials:"AN",joined:"01/2022",
+  children:[
+    {id:2,name:"Trần Thị Bình",role:"Director — Kinh doanh",level:2,initials:"TB",joined:"03/2022",children:[
+      {id:5,name:"Lê Văn Cường",role:"Manager — Sales",level:3,initials:"LC",joined:"06/2022",children:[
+        {id:11,name:"Phạm Thị Dung",role:"Leader — Sales A",level:4,initials:"PD",joined:"09/2022",children:[
+          {id:16,name:"Hoàng Văn Em",role:"Member",level:5,initials:"HE",joined:"01/2023",children:[]},
+          {id:17,name:"Ngô Thị Phương",role:"Member",level:5,initials:"NP",joined:"02/2023",children:[]}
+        ]},
+        {id:12,name:"Vũ Minh Giang",role:"Leader — Sales B",level:4,initials:"VG",joined:"10/2022",children:[
+          {id:18,name:"Đặng Thị Hoa",role:"Member",level:5,initials:"DH",joined:"03/2023",children:[]}
+        ]}
+      ]},
+      {id:6,name:"Nguyễn Thị Hương",role:"Manager — Marketing",level:3,initials:"NH",joined:"07/2022",children:[
+        {id:13,name:"Bùi Quang Inh",role:"Leader — Content",level:4,initials:"BI",joined:"11/2022",children:[]}
+      ]}
+    ]},
+    {id:3,name:"Phạm Đức Khoa",role:"Director — Công nghệ",level:2,initials:"PK",joined:"03/2022",children:[
+      {id:7,name:"Đỗ Thị Lan",role:"Manager — Tech",level:3,initials:"DL",joined:"07/2022",children:[
+        {id:14,name:"Trịnh Văn Mạnh",role:"Leader — Dev",level:4,initials:"TM",joined:"12/2022",children:[
+          {id:19,name:"Lý Thị Ngọc",role:"Member",level:5,initials:"LN",joined:"04/2023",children:[]}
+        ]}
+      ]},
+      {id:8,name:"Cao Minh Oanh",role:"Manager — Product",level:3,initials:"CO",joined:"08/2022",children:[]}
+    ]},
+    {id:4,name:"Hoàng Thị Phúc",role:"Director — Đào tạo",level:2,initials:"HP",joined:"04/2022",children:[
+      {id:9,name:"Nguyễn Văn Quân",role:"Manager — Training",level:3,initials:"NQ",joined:"08/2022",children:[]},
+      {id:10,name:"Trần Thị Rơm",role:"Manager — Community",level:3,initials:"TR",joined:"09/2022",children:[]}
+    ]}
+  ]
+};
+
+const avCls = ['','av-1','av-2','av-3','av-4','av-5'];
+const lvlCls = ['','lvl-1','lvl-2','lvl-3','lvl-4','lvl-5'];
+const lvlName = ['','Founder','Director','Manager','Leader','Member'];
+
+function countBelow(n) {
+  if (!n.children||!n.children.length) return 0;
+  return n.children.reduce((s,c)=>s+1+countBelow(c),0);
+}
+
+function buildNode(node) {
+  const li = document.createElement('li');
+  const has = node.children && node.children.length > 0;
+  const below = countBelow(node);
+  const div = document.createElement('div');
+  div.className = 'tree-node'; div.dataset.level = node.level;
+  div.innerHTML = `
+    <div class="node-avatar ${avCls[node.level]}">${node.initials}</div>
+    <div class="node-info">
+      <div class="node-name">${node.name}</div>
+      <div class="node-role">${node.role}</div>
+      <div class="node-meta">
+        <span class="lvl-badge ${lvlCls[node.level]}">Cấp ${node.level} · ${lvlName[node.level]}</span>
+        ${node.joined?`<span style="font-size:11px;color:var(--text-muted)"><i class="ti ti-calendar" style="font-size:11px"></i> ${node.joined}</span>`:''}
+      </div>
+    </div>
+    <div class="node-right">
+      ${below>0?`<span class="node-count"><i class="ti ti-users" style="font-size:11px"></i> ${below} người</span>`:''}
+      ${has?`<button class="toggle-btn" onclick="toggleNode(this,event)">▼</button>`:''}
+    </div>`;
+  li.appendChild(div);
+  if (has) {
+    const ul = document.createElement('ul');
+    ul.className = 'tree tree-children';
+    node.children.forEach(c => ul.appendChild(buildNode(c)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+
+function toggleNode(btn, e) {
+  e.stopPropagation();
+  const ul = btn.closest('li').querySelector('.tree-children');
+  if (!ul) return;
+  btn.classList.toggle('collapsed', ul.classList.toggle('hidden'));
+}
+
+function buildTree() {
+  const c = document.getElementById('org-tree');
+  c.innerHTML = '';
+  c.appendChild(buildNode(ORG));
+}
+
+function buildCards() {
+  const c = document.getElementById('card-view'); c.innerHTML = '';
+  const byLvl = {};
+  function collect(n) {
+    (byLvl[n.level] = byLvl[n.level]||[]).push(n);
+    if (n.children) n.children.forEach(collect);
+  }
+  collect(ORG);
+  Object.keys(byLvl).sort().forEach(lvl => {
+    const members = byLvl[lvl];
+    const sec = document.createElement('div');
+    sec.className = 'level-section'; sec.dataset.level = lvl;
+    sec.innerHTML = `
+      <div class="level-header">
+        <span class="lvl-badge ${lvlCls[lvl]}">Cấp ${lvl}</span>
+        <span class="level-title">${lvlName[lvl]}</span>
+        <span class="level-count">${members.length} người</span>
+      </div>
+      <div class="card-grid">
+        ${members.map(m=>`
+          <div class="member-card">
+            <div class="card-avatar ${avCls[m.level]}">${m.initials}</div>
+            <div class="card-name">${m.name}</div>
+            <div class="card-role">${m.role}</div>
+            <span class="lvl-badge ${lvlCls[m.level]}">Cấp ${m.level}</span>
+            ${m.joined?`<div class="card-sub"><i class="ti ti-calendar" style="font-size:11px"></i> ${m.joined}</div>`:''}
+            ${countBelow(m)>0?`<div class="card-sub"><i class="ti ti-users" style="font-size:11px"></i> ${countBelow(m)} người bên dưới</div>`:''}
+          </div>`).join('')}
+      </div>`;
+    c.appendChild(sec);
+  });
+}
+
+function setOrgView(v) {
+  document.getElementById('tree-view').style.display = v==='tree'?'block':'none';
+  document.getElementById('card-view').style.display = v==='card'?'block':'none';
+  document.getElementById('btn-tree').classList.toggle('on', v==='tree');
+  document.getElementById('btn-card').classList.toggle('on', v==='card');
+}
+
+function filterLevel(level, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  document.querySelectorAll('.tree-node').forEach(n=>{
+    n.closest('li').style.display=(level==='all'||parseInt(n.dataset.level)===level)?'':'none';
+  });
+  document.querySelectorAll('.level-section').forEach(s=>{
+    s.style.display=(level==='all'||parseInt(s.dataset.level)===level)?'':'none';
+  });
+}
+
+buildTree();
+buildCards();
+
+/* ── GLOSSARY ── */
+const glCards = document.querySelectorAll('.gl-card');
+const glSearch = document.getElementById('gl-search');
+const glCount = document.getElementById('gl-count');
+const glEmpty = document.getElementById('gl-empty');
+let currentCat = 'all';
+
+function updateGlossary() {
+  const q = glSearch.value.toLowerCase().trim();
+  let visible = 0;
+  glCards.forEach(card => {
+    const keys = card.dataset.keys || '';
+    const abbr = card.querySelector('.gl-abbr')?.textContent.toLowerCase() || '';
+    const full = card.querySelector('.gl-full')?.textContent.toLowerCase() || '';
+    const cat = card.dataset.cat || '';
+    const matchSearch = !q || keys.includes(q) || abbr.includes(q) || full.includes(q);
+    const matchCat = currentCat === 'all' || cat === currentCat;
+    if (matchSearch && matchCat) { card.classList.remove('hidden'); visible++; }
+    else card.classList.add('hidden');
+  });
+  // Ẩn/hiện group
+  document.querySelectorAll('.gl-group').forEach(g => {
+    const hasVisible = g.querySelectorAll('.gl-card:not(.hidden)').length > 0;
+    g.style.display = hasVisible ? '' : 'none';
+  });
+  glCount.textContent = `${visible} thuật ngữ`;
+  glEmpty.style.display = visible === 0 ? 'block' : 'none';
+}
+
+function filterGl(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.glossary-chip').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  updateGlossary();
+}
+
+glSearch.addEventListener('input', updateGlossary);
+updateGlossary();
+</script>
+</body>
+</html>
