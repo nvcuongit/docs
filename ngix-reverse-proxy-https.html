@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Technical Documentation — Freqtrade Reverse Proxy & HTTPS</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --surface2: #1a2235;
+    --border: #1e2d47;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --warn: #f59e0b;
+    --text: #e2e8f0;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --code-bg: #060b14;
+    --heading-font: 'Syne', sans-serif;
+    --body-font: 'DM Sans', sans-serif;
+    --mono-font: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body-font);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 32px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── HEADER ── */
+  .doc-header {
+    padding: 64px 0 48px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 56px;
+    position: relative;
+  }
+
+  .doc-header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px; left: 0;
+    width: 120px; height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent);
+  }
+
+  .doc-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    padding: 4px 12px;
+    border-radius: 4px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .doc-tag::before { content: '▶'; font-size: 8px; }
+
+  h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(28px, 5vw, 44px);
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+
+  h1 span { color: var(--accent); }
+
+  .doc-subtitle {
+    color: var(--text-dim);
+    font-size: 15px;
+    font-weight: 300;
+    margin-bottom: 28px;
+  }
+
+  .meta-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    border: 1px solid;
+  }
+
+  .pill.blue  { color: var(--accent);  border-color: rgba(0,212,255,0.3);  background: rgba(0,212,255,0.06); }
+  .pill.purple{ color: #a78bfa;        border-color: rgba(124,58,237,0.3); background: rgba(124,58,237,0.06);}
+  .pill.green { color: var(--accent3); border-color: rgba(16,185,129,0.3); background: rgba(16,185,129,0.06);}
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 56px;
+  }
+
+  .toc-title {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 14px;
+  }
+
+  .toc ol {
+    list-style: none;
+    counter-reset: toc;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 24px;
+  }
+
+  .toc li {
+    counter-increment: toc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .toc li::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--text-muted);
+    min-width: 24px;
+  }
+
+  .toc a {
+    color: var(--text-dim);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .toc a:hover { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  section {
+    margin-bottom: 64px;
+    scroll-margin-top: 32px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .section-num {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--accent);
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    width: 36px; height: 36px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  h2 {
+    font-family: var(--heading-font);
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-family: var(--heading-font);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin: 28px 0 14px;
+  }
+
+  p { color: var(--text-dim); margin-bottom: 14px; }
+
+  /* ── ARCH OVERVIEW ── */
+  .arch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .arch-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .arch-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .arch-card.blue::before  { background: var(--accent); }
+  .arch-card.purple::before{ background: var(--accent2); }
+  .arch-card.green::before { background: var(--accent3); }
+
+  .arch-card-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+
+  .arch-card-label {
+    font-family: var(--mono-font);
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 4px;
+  }
+
+  .arch-card-value {
+    font-family: var(--mono-font);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ── NOTE / WARNING ── */
+  .note {
+    display: flex;
+    gap: 12px;
+    background: rgba(245,158,11,0.07);
+    border: 1px solid rgba(245,158,11,0.25);
+    border-left: 3px solid var(--warn);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 20px 0;
+  }
+
+  .note-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+  .note p {
+    color: #fbbf24;
+    font-size: 13.5px;
+    margin: 0;
+  }
+
+  .note strong { color: #fde68a; }
+
+  /* ── TABLES ── */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    margin: 16px 0;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  thead tr {
+    background: var(--surface2);
+  }
+
+  thead th {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(30,45,71,0.5);
+    transition: background 0.15s;
+  }
+
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: rgba(0,212,255,0.03); }
+
+  tbody td {
+    padding: 11px 16px;
+    color: var(--text-dim);
+    vertical-align: top;
+  }
+
+  .badge {
+    display: inline-block;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .badge.a     { background: rgba(0,212,255,0.12); color: var(--accent); border: 1px solid rgba(0,212,255,0.25); }
+  .badge.cname { background: rgba(124,58,237,0.12); color: #a78bfa; border: 1px solid rgba(124,58,237,0.25); }
+  .badge.txt   { background: rgba(16,185,129,0.12); color: var(--accent3); border: 1px solid rgba(16,185,129,0.25); }
+
+  td code {
+    font-family: var(--mono-font);
+    font-size: 12px;
+    color: #93c5fd;
+    background: rgba(147,197,253,0.08);
+    padding: 1px 6px;
+    border-radius: 3px;
+  }
+
+  /* ── CODE BLOCKS ── */
+  .code-block {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 16px 0;
+    font-family: var(--mono-font);
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: rgba(30,45,71,0.5);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-lang {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .copy-btn {
+    font-family: var(--mono-font);
+    font-size: 10px;
+    color: var(--text-muted);
+    background: none;
+    border: 1px solid var(--border);
+    padding: 3px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.65;
+    color: #cdd6f4;
+  }
+
+  /* Syntax highlights */
+  .kw  { color: #cba6f7; }  /* keyword */
+  .str { color: #a6e3a1; }  /* string */
+  .cm  { color: #585b70; font-style: italic; }  /* comment */
+  .nm  { color: #89b4fa; }  /* number/name */
+  .op  { color: #89dceb; }  /* operator */
+  .pth { color: #f38ba8; }  /* path */
+
+  /* ── WORKFLOW STEPS ── */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    left: 17px; top: 36px; bottom: 36px;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), transparent);
+  }
+
+  .step {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--surface2);
+    border: 1px solid var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono-font);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent);
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-body { flex: 1; padding-top: 6px; }
+  .step-body strong { color: var(--text); display: block; margin-bottom: 4px; }
+  .step-body p { margin: 0; font-size: 14px; }
+
+  /* ── COMMANDS TABLE ── */
+  .cmd-table {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 16px 0;
+  }
+
+  .cmd-row {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .cmd-code {
+    background: var(--code-bg);
+    padding: 14px 16px;
+    font-family: var(--mono-font);
+    font-size: 12.5px;
+    color: var(--accent);
+    border-right: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+  }
+
+  .cmd-desc {
+    background: var(--surface);
+    padding: 14px 16px;
+    font-size: 13.5px;
+    color: var(--text-dim);
+    display: flex;
+    align-items: center;
+  }
+
+  .cmd-desc em {
+    display: block;
+    font-style: normal;
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--accent3);
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  .doc-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 32px;
+    margin-top: 80px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .doc-footer span {
+    font-family: var(--mono-font);
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+
+  @media (max-width: 640px) {
+    .arch-grid { grid-template-columns: 1fr; }
+    .toc ol { grid-template-columns: 1fr; }
+    .cmd-row { grid-template-columns: 1fr; }
+    .cmd-code { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <header class="doc-header">
+    <div class="doc-tag">Technical Documentation</div>
+    <h1>Reverse Proxy &amp; <span>HTTPS Setup</span><br>for Freqtrade Bot</h1>
+    <p class="doc-subtitle">Complete guide: DNS configuration, SSL certificate generation, and Nginx reverse proxy deployment</p>
+    <div class="meta-pills">
+      <span class="pill blue">Domain: cflowai.com</span>
+      <span class="pill purple">Server: Nginx</span>
+      <span class="pill green">SSL: Let's Encrypt</span>
+      <span class="pill blue">VPS: 160.250.246.203</span>
+    </div>
+  </header>
+
+  <!-- TOC -->
+  <nav class="toc">
+    <div class="toc-title">// Table of Contents</div>
+    <ol>
+      <li><a href="#s1">System Architecture Overview</a></li>
+      <li><a href="#s2">DNS Configuration</a></li>
+      <li><a href="#s3">SSL Certificate Generation</a></li>
+      <li><a href="#s4">Nginx Configuration</a></li>
+      <li><a href="#s5">Verification &amp; Service Management</a></li>
+    </ol>
+  </nav>
+
+  <!-- SECTION 1 -->
+  <section id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <h2>System Architecture Overview</h2>
+    </div>
+    <p>The system utilizes <strong style="color:var(--text)">Nginx</strong> as a Reverse Proxy server to secure and route external traffic entering via domain <code style="font-family:var(--mono-font);color:var(--accent);font-size:13px">cflowai.com</code> to the internal Freqtrade API server.</p>
+    <div class="arch-grid">
+      <div class="arch-card blue">
+        <div class="arch-card-icon">🌐</div>
+        <div class="arch-card-label">Public Ports</div>
+        <div class="arch-card-value">80 · 443</div>
+      </div>
+      <div class="arch-card purple">
+        <div class="arch-card-icon">⚙️</div>
+        <div class="arch-card-label">Internal Service</div>
+        <div class="arch-card-value">127.0.0.1:8080</div>
+      </div>
+      <div class="arch-card green">
+        <div class="arch-card-icon">🔒</div>
+        <div class="arch-card-label">SSL Provider</div>
+        <div class="arch-card-value">Let's Encrypt</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <h2>DNS Configuration (GoDaddy / Cloudflare)</h2>
+    </div>
+    <p>To resolve the conflicting IP issues (GoDaddy default parking IPs overriding the VPS IP), the DNS zone must be explicitly configured with the following records:</p>
+
+    <h3>Required DNS Records</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Type</th>
+            <th>Name</th>
+            <th>Content / Value</th>
+            <th>TTL</th>
+            <th>Proxy Status</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="badge a">A</span></td>
+            <td><code>@</code></td>
+            <td><code>160.250.246.203</code></td>
+            <td>Auto</td>
+            <td>DNS Only / Proxied</td>
+            <td>Points domain to VPS IP</td>
+          </tr>
+          <tr>
+            <td><span class="badge cname">CNAME</span></td>
+            <td><code>www</code></td>
+            <td><code>cflowai.com</code></td>
+            <td>Auto</td>
+            <td>DNS Only / Proxied</td>
+            <td>Alias for www subdomain</td>
+          </tr>
+          <tr>
+            <td><span class="badge txt">TXT</span></td>
+            <td><code>_acme-challenge</code></td>
+            <td><code>[Token 1 from Certbot]</code></td>
+            <td>Auto</td>
+            <td>DNS Only</td>
+            <td>Certbot verification for root domain</td>
+          </tr>
+          <tr>
+            <td><span class="badge txt">TXT</span></td>
+            <td><code>_acme-challenge.www</code></td>
+            <td><code>[Token 2 from Certbot]</code></td>
+            <td>Auto</td>
+            <td>DNS Only</td>
+            <td>Certbot verification for www subdomain</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note">
+      <span class="note-icon">⚠️</span>
+      <p>Ensure all GoDaddy default <strong>A records</strong> pointing to <strong>15.197.225.128</strong> and <strong>3.33.251.168</strong> are completely <strong>Deleted</strong> to prevent routing failure.</p>
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <h2>SSL Certificate Generation (Manual DNS Challenge)</h2>
+    </div>
+    <p>When automated HTTP validation fails due to DNS propagation delays, the Let's Encrypt SSL certificate must be generated manually via DNS TXT records.</p>
+
+    <h3>Execution Command</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+      <pre>sudo certbot certonly --manual --preferred-challenges dns \
+  -d cflowai.com -d www.cflowai.com</pre>
+    </div>
+
+    <h3>Deployment Workflow</h3>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <strong>Copy the first TXT token</strong>
+          <p>Run the command and deploy the first TXT token to <code>_acme-challenge.cflowai.com</code> in your DNS provider.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <strong>Fetch the second TXT token</strong>
+          <p>Press <code>Enter</code> once to get the second token. Deploy it to <code>_acme-challenge.www.cflowai.com</code> — on GoDaddy, enter the host name as <code>_acme-challenge.www</code>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <strong>Wait for DNS propagation</strong>
+          <p>Wait 1–2 minutes. Verify with <code>dig TXT _acme-challenge.www.cflowai.com</code> before pressing Enter.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <strong>Certificate files saved at:</strong>
+          <div class="code-block" style="margin-top:10px">
+            <div class="code-header"><span class="code-lang">paths</span></div>
+            <pre><span class="nm">Certificate</span> : <span class="pth">/etc/letsencrypt/live/www.cflowai.com/fullchain.pem</span>
+<span class="nm">Private Key</span> : <span class="pth">/etc/letsencrypt/live/www.cflowai.com/privkey.pem</span></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <h2>Production Nginx Configuration</h2>
+    </div>
+    <p>The complete Nginx configuration includes enforcement of SSL/TLS protocols and WebSocket connections necessary for Freqtrade's real-time chart and order streams.</p>
+
+    <h3>Configuration File Path</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">bash</span>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+      <pre>sudo nano /etc/nginx/sites-available/default</pre>
+    </div>
+
+    <h3>Complete Configuration</h3>
+    <div class="code-block">
+      <div class="code-header">
+        <span class="code-lang">nginx</span>
+        <button class="copy-btn" onclick="copyCode(this)">copy</button>
+      </div>
+      <pre><span class="cm"># 1. Redirect HTTP (Port 80) to HTTPS (Port 443) for security</span>
+<span class="kw">server</span> {
+    <span class="nm">listen</span> <span class="str">80</span> default_server;
+    <span class="nm">listen</span> <span class="str">[::]:80</span> default_server;
+    <span class="nm">server_name</span> <span class="str">cflowai.com www.cflowai.com</span>;
+    <span class="nm">return</span> <span class="str">301</span> https://$host$request_uri;
+}
+
+<span class="cm"># 2. HTTPS Configuration (Port 443) for Freqtrade Bot UI and API</span>
+<span class="kw">server</span> {
+    <span class="nm">listen</span> <span class="str">443</span> ssl default_server;
+    <span class="nm">listen</span> <span class="str">[::]:443</span> ssl default_server;
+    <span class="nm">server_name</span> <span class="str">cflowai.com www.cflowai.com</span>;
+
+    <span class="cm"># SSL certificates generated by Certbot</span>
+    <span class="nm">ssl_certificate</span>     <span class="pth">/etc/letsencrypt/live/www.cflowai.com/fullchain.pem</span>;
+    <span class="nm">ssl_certificate_key</span> <span class="pth">/etc/letsencrypt/live/www.cflowai.com/privkey.pem</span>;
+
+    <span class="cm"># SSL security protocols and ciphers</span>
+    <span class="nm">ssl_protocols</span> <span class="str">TLSv1.2 TLSv1.3</span>;
+    <span class="nm">ssl_ciphers</span>   <span class="str">HIGH:!aNULL:!MD5</span>;
+
+    <span class="cm"># Freqtrade frontend UI web files</span>
+    <span class="nm">root</span>  <span class="pth">/home/freqtrade/freqtrade/rpc/api_server/ui/installed</span>;
+    <span class="nm">index</span> index.html;
+
+    <span class="cm"># Frontend routing</span>
+    <span class="kw">location</span> / {
+        <span class="nm">try_files</span> $uri $uri/ =404;
+    }
+
+    <span class="cm"># Reverse proxy → Freqtrade internal API (Port 8080)</span>
+    <span class="kw">location</span> /api/ {
+        <span class="nm">proxy_pass</span>              http://127.0.0.1:8080;
+        <span class="nm">proxy_set_header</span>        Host              $host;
+        <span class="nm">proxy_set_header</span>        X-Real-IP         $remote_addr;
+        <span class="nm">proxy_set_header</span>        X-Forwarded-For   $proxy_add_x_forwarded_for;
+        <span class="nm">proxy_set_header</span>        X-Forwarded-Proto $scheme;
+        <span class="nm">proxy_redirect</span>          off;
+
+        <span class="cm"># WebSocket support for realtime charts and updates</span>
+        <span class="nm">proxy_http_version</span>      1.1;
+        <span class="nm">proxy_set_header</span>        Upgrade    $http_upgrade;
+        <span class="nm">proxy_set_header</span>        Connection <span class="str">"upgrade"</span>;
+    }
+}</pre>
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <h2>Verification &amp; Service Management</h2>
+    </div>
+    <p>To apply updates or verify the operational status of the web server, use the following core management commands:</p>
+
+    <div class="cmd-table">
+      <div class="cmd-row">
+        <div class="cmd-code">sudo nginx -t</div>
+        <div class="cmd-desc">
+          Test Nginx configuration syntax integrity.
+          <em>✓ Expected: nginx: configuration file ... test is successful</em>
+        </div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-code">sudo systemctl restart nginx</div>
+        <div class="cmd-desc">Restart the Nginx service to apply new configuration changes.</div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-code">sudo systemctl status nginx</div>
+        <div class="cmd-desc">Check the current running status of the Nginx service.</div>
+      </div>
+      <div class="cmd-row">
+        <div class="cmd-code">dig TXT _acme-challenge.www.cflowai.com</div>
+        <div class="cmd-desc">Verify DNS TXT record propagation before pressing Enter in Certbot.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="doc-footer">
+    <span>// cflowai.com — Freqtrade Bot Infrastructure</span>
+    <span>Reverse Proxy &amp; HTTPS — Technical Documentation</span>
+  </footer>
+
+</div>
+
+<script>
+  function copyCode(btn) {
+    const pre = btn.closest('.code-block').querySelector('pre');
+    const text = pre.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = 'copied!';
+      btn.style.color = 'var(--accent3)';
+      btn.style.borderColor = 'var(--accent3)';
+      setTimeout(() => {
+        btn.textContent = 'copy';
+        btn.style.color = '';
+        btn.style.borderColor = '';
+      }, 2000);
+    });
+  }
+
+  // Smooth scroll for TOC links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
